@@ -3,7 +3,7 @@
 Kelvin's head of customer operations asked for AI that replies automatically to every support email, live by Monday. This is the first thing I'd put in front of their team instead. It reads each email, decides how it should be handled and drafts the reply, but nothing goes out automatically until the team has checked it and trusts it.
 
 - **Note to the client:** [NOTE_TO_CLIENT.md](NOTE_TO_CLIENT.md)
-- **Review page:** open `output/review.html` in a browser after running it
+- **Review page:** [support-inbox-ai.vercel.app](https://support-inbox-ai.vercel.app/), or open `output/review.html` after running it
 - **All 24 emails, with decisions and replies:** [output/summary.md](output/summary.md)
 
 ![The review page](docs/review-page.png)
@@ -137,6 +137,7 @@ data/
   hand-labels.json     how each email should be handled, written before the rules
 output/                written by python -m inbox_triage; committed so it can be read without running anything
 tests/                 57 tests
+vercel.json            hosting: serves output/review.html as the site, with no build step
 ```
 
 No model API is used, so there are no keys to manage.
