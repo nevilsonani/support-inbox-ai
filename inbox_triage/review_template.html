@@ -222,6 +222,11 @@ const REPORT = /*__REPORT__*/null;
 
   const time = e => e.received.slice(11, 16);
   const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
+  // With no reply to judge, the buttons are Agree and Disagree, so the verdict reads that way too.
+  const verdictWord = (verdict, hasReply) =>
+    verdict === "rejected" ? (hasReply ? "rejected" : "disagreed")
+    : verdict === "approved" ? (hasReply ? "approved" : "agreed")
+    : verdict;
   const PRIORITY_LABELS = Object.fromEntries(PRIORITIES.map(p => [p, cap(p)]));
   const ordinal = n => ({ 2: "Second", 3: "Third", 4: "Fourth", 5: "Fifth" }[n] || n + "th");
   const badge = mode => el("span", { class: "badge m-" + mode, text: LABELS[mode], title: MEANINGS[mode] });
@@ -271,7 +276,7 @@ const REPORT = /*__REPORT__*/null;
             el("span", { text: `${e.id} · ${time(e)}` }),
             e.decision.priority === "urgent" || e.decision.priority === "high"
               ? el("span", { class: "prio " + e.decision.priority, text: cap(e.decision.priority) }) : null,
-            reviews[e.id] ? el("span", { class: "done", text: "✓ " + reviews[e.id].verdict }) : null,
+            reviews[e.id] ? el("span", { class: "done", text: "✓ " + verdictWord(reviews[e.id].verdict, Boolean(e.reply)) }) : null,
             badge(e.decision.reply_mode)),
           el("div", { class: "subject", text: e.subject }),
           el("div", { class: "why", text: e.why })))),
@@ -376,11 +381,6 @@ const REPORT = /*__REPORT__*/null;
     }
     syncGap();
 
-    // With no reply to judge, the buttons are Agree and Disagree, so say that back.
-    const verdictWord = v => v === "edited" ? "edited and approved"
-      : v === "rejected" ? (reply ? "rejected" : "disagreed")
-      : (reply ? "approved" : "agreed");
-
     const record = verdict => {
       let finalVerdict = verdict;
       if (verdict === "approved" && textarea && textarea.value !== reply.text) finalVerdict = "edited";
@@ -389,7 +389,7 @@ const REPORT = /*__REPORT__*/null;
         final_reply: textarea ? textarea.value : null, note: note.value.trim(), reviewed_at: new Date().toISOString(),
       };
       save();
-      toast(`${e.id}: ${verdictWord(finalVerdict)}`);
+      toast(`${e.id}: ${verdictWord(finalVerdict, Boolean(reply))}`);
       const next = visible().find(x => !reviews[x.id] && x.id !== e.id);
       next ? select(next.id) : render();
     };
@@ -398,7 +398,7 @@ const REPORT = /*__REPORT__*/null;
 
     const copy = textarea ? el("button", { class: "btn", type: "button", text: "Copy reply", onclick: () => copyText(textarea.value) }) : null;
     const status = saved.verdict
-      ? el("span", { class: "status " + (saved.verdict === "rejected" ? "no" : "ok"), text: `You ${verdictWord(saved.verdict)}${reply ? "" : " with"} this.` })
+      ? el("span", { class: "status " + (saved.verdict === "rejected" ? "no" : "ok"), text: `You ${saved.verdict === "edited" ? "edited and approved" : verdictWord(saved.verdict, Boolean(reply))}${reply ? "" : " with"} this.` })
       : el("span", { class: "status", text: "Not reviewed yet." });
 
     const title = !reply ? "Your review"
