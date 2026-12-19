@@ -376,6 +376,11 @@ const REPORT = {"source": "data/client-inbox.json", "inbox_day": "Friday 11 Dece
     }
     syncGap();
 
+    // With no reply to judge, the buttons are Agree and Disagree, so say that back.
+    const verdictWord = v => v === "edited" ? "edited and approved"
+      : v === "rejected" ? (reply ? "rejected" : "disagreed")
+      : (reply ? "approved" : "agreed");
+
     const record = verdict => {
       let finalVerdict = verdict;
       if (verdict === "approved" && textarea && textarea.value !== reply.text) finalVerdict = "edited";
@@ -384,7 +389,7 @@ const REPORT = {"source": "data/client-inbox.json", "inbox_day": "Friday 11 Dece
         final_reply: textarea ? textarea.value : null, note: note.value.trim(), reviewed_at: new Date().toISOString(),
       };
       save();
-      toast(`${e.id}: ${finalVerdict}`);
+      toast(`${e.id}: ${verdictWord(finalVerdict)}`);
       const next = visible().find(x => !reviews[x.id] && x.id !== e.id);
       next ? select(next.id) : render();
     };
@@ -393,7 +398,7 @@ const REPORT = {"source": "data/client-inbox.json", "inbox_day": "Friday 11 Dece
 
     const copy = textarea ? el("button", { class: "btn", type: "button", text: "Copy reply", onclick: () => copyText(textarea.value) }) : null;
     const status = saved.verdict
-      ? el("span", { class: "status " + (saved.verdict === "rejected" ? "no" : "ok"), text: `You ${saved.verdict === "rejected" ? (reply ? "rejected" : "disagreed") : saved.verdict === "edited" ? "edited and approved" : (reply ? "approved" : "agreed")} this.` })
+      ? el("span", { class: "status " + (saved.verdict === "rejected" ? "no" : "ok"), text: `You ${verdictWord(saved.verdict)}${reply ? "" : " with"} this.` })
       : el("span", { class: "status", text: "Not reviewed yet." });
 
     const title = !reply ? "Your review"
