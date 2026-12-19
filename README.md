@@ -3,7 +3,7 @@
 Kelvin's head of customer operations asked for AI that replies automatically to every support email, live by Monday. This is the first thing I'd put in front of their team instead. It reads each email, decides how it should be handled and drafts the reply, but nothing goes out automatically until the team has checked it and trusts it.
 
 - **Note to the client:** [NOTE_TO_CLIENT.md](NOTE_TO_CLIENT.md)
-- **Review page:** [support-inbox-ai.vercel.app](https://support-inbox-ai.vercel.app/), or open `output/review.html` after running it
+- **Review page:** [support-inbox-ai.vercel.app](https://support-inbox-ai.vercel.app/)
 - **All 24 emails, with decisions and replies:** [output/summary.md](output/summary.md)
 
 ![The review page](docs/review-page.png)
