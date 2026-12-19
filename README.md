@@ -91,7 +91,7 @@ On the **review page**, each email shows its decision and reason, the email itse
 Trust is earned one kind of email at a time:
 
 1. **Week one:** nothing is sent automatically. The team reviews everything, including the replies that would have gone out on their own.
-2. **Switch on** automatic replies for visit-date questions only once the team has approved a week of them unchanged, and the live ticket data and second reader (below) are in place.
+2. **Switch on** automatic replies for visit-time questions only once the team has approved a week of them unchanged, and the live ticket data and second reader (below) are in place.
 3. **Keep checking:** a person reviews a sample of automatic replies every day. One wrong reply sends that kind of email back to drafts until it's fixed and has a test.
 
 ## Running it at 1,800 emails a week
@@ -107,7 +107,7 @@ That's about 260 emails a day. The rules handle the sample in well under a secon
 
 ## One thing I'd change
 
-**Have a language model read every email alongside the keyword rules.** Keywords only catch what they list. Each of these made-up emails gets an automatic reply today:
+**Have a language model read every email alongside the keyword rules.** Keywords only catch what they list. Sent on the sample day, each of these made-up emails gets an automatic reply:
 
 - "When is the technician coming for SR-40087? Last time your technician stole my watch."
 - "SR-40087 status? The plug of the AC got very hot and turned black."
