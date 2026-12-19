@@ -1,2 +1,480 @@
 <!DOCTYPE html>
-<script>const REPORT = {"source": "data/client-inbox.json", "inbox_day": "Friday 11 December 2026", "tickets_exported_at": "2026-12-11T07:00:00+05:30", "counts": {"auto": 6, "draft": 12, "human": 4, "none": 2}, "mode_labels": {"auto": "Auto-reply", "draft": "Draft to check", "human": "Person handles", "none": "No reply"}, "mode_meanings": {"auto": "Answered from the ticket data; safe to send automatically once trusted", "draft": "Reply drafted; a person checks it before it goes", "human": "A person must handle it; the assistant writes nothing to the customer", "none": "Not a customer; don't reply"}, "emails": [{"id": "m01", "received": "2026-12-11T08:02:00+05:30", "subject": "Where is my technician?", "body": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40112", "lookup": "found", "number": "SR-40112", "summary": "SR-40112 (split AC) is scheduled for Friday 11 December, 10 am–1 pm", "record": {"product": "Split AC", "status": "scheduled", "visit_date": "2026-12-11", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["technician", "today", "when"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40112 is scheduled for today, Friday 11 December, 10 am–1 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThe technician visit for your split AC (SR-40112) is today, Friday 11 December, between 10 am and 1 pm.\n\nIf the technician hasn't arrived by 1 pm, reply to this email and we'll chase it straight away.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m02", "received": "2026-12-11T08:15:00+05:30", "subject": "Refund", "body": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.", "personal_data_hidden": [], "language": "en", "topic": "refund", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": ["KH-77821"], "contact_number": 1, "earlier_emails": [], "signals": {"refund": ["Refund"]}, "decision": {"reply_mode": "draft", "route_to": "Refunds", "priority": "normal", "kind": "refund"}, "why": "Refund question (order KH-77821); we have no refund data to answer from", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for your email about the refund for order KH-77821. We've passed it to our refunds team, who will check where it is and reply to you directly.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "Refund question for KH-77821. We weren't given any refund or order data, so the assistant can only acknowledge it. Check the order in the refunds system and reply with where the refund is."}, {"id": "m03", "received": "2026-12-11T08:31:00+05:30", "subject": "washing machine leaking AGAIN", "body": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [phone number hidden].", "personal_data_hidden": ["phone number"], "language": "en", "topic": "visit", "ticket": {"written": "SR-39877", "lookup": "found", "number": "SR-39877", "summary": "SR-39877 (front-load washer) is marked closed; last visit Friday 4 December", "record": {"product": "Front-load washer", "status": "closed", "visit_date": "2026-12-04", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"legal": ["consumer forum"], "repeat_failure": ["leaking AGAIN", "third visit", "same pipe"], "visit_question": ["visit", "technician"], "frustration": ["AGAIN"]}, "decision": {"reply_mode": "human", "route_to": "Escalations", "priority": "urgent", "kind": "legal"}, "why": "Legal threat: “consumer forum”", "also_noticed": ["Same fault again: “leaking AGAIN”, “third visit”, “same pipe”", "Customer sounds upset: “AGAIN”", "Contained phone number, now hidden", "SR-39877 (front-load washer) is marked closed; last visit Friday 4 December"], "reply": null, "team_note": "The customer mentions “consumer forum”. SR-39877 (front-load washer) is marked closed after a visit on Friday 4 December, but they're still writing about it. They say the fault is back (“leaking AGAIN”, “third visit”, “same pipe”): reopen the job and consider sending a senior technician. Call them today and agree a fix, and keep a note of what you promise. They left a phone number in the email (hidden here; use the original email to call them)."}, {"id": "m04", "received": "2026-12-11T08:47:00+05:30", "subject": "technician kab aayega", "body": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.", "personal_data_hidden": [], "language": "hinglish", "topic": "visit", "ticket": {"written": "SR-40130", "lookup": "found", "number": "SR-40130", "summary": "SR-40130 (refrigerator) has no technician assigned", "record": {"product": "Refrigerator", "status": "unassigned", "visit_date": null, "slot": null}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["technician", "kab", "aayega"]}, "decision": {"reply_mode": "draft", "route_to": "Scheduling", "priority": "high", "kind": "unassigned"}, "why": "SR-40130 has no technician assigned yet", "also_noticed": ["Written in Hinglish"], "reply": {"language": "hinglish", "text": "Namaste,\n\nAapki service request SR-40130 (refrigerator) register ho chuki hai, lekin abhi tak technician assign nahi hua hai, isliye hum abhi visit ka time nahi bata sakte. Humne scheduling team ko technician assign karne ke liye bol diya hai; assign hote hi hum aapko date aur time confirm kar denge.\n\nIntezaar ke liye maafi chahte hain.\n\nDhanyavaad,\nKelvin Home Appliances Customer Care", "english": "Hello,\n\nYour refrigerator service request (SR-40130) is registered, but a technician hasn't been assigned yet, so we can't give you a visit time just now. We've asked our scheduling team to assign one, and we'll confirm the date and time as soon as that's done.\n\nSorry for the wait.\n\nKelvin Home Appliances Customer Care", "has_gaps": false}, "team_note": "SR-40130 has no technician assigned. Assign one if you can and put the date and time in the reply; otherwise send it as it is. They wrote in Hinglish, so the draft is in Hinglish; the English version is shown for checking."}, {"id": "m05", "received": "2026-12-11T09:05:00+05:30", "subject": "Status of my service request", "body": "Hi, could you share the status of SR-40087? Thanks.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40087", "lookup": "found", "number": "SR-40087", "summary": "SR-40087 (split AC) is scheduled for Saturday 12 December, 2 pm–5 pm", "record": {"product": "Split AC", "status": "scheduled", "visit_date": "2026-12-12", "slot": "14:00-17:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["Status"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40087 is scheduled for tomorrow, Saturday 12 December, 2 pm–5 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThe technician visit for your split AC (SR-40087) is scheduled for tomorrow, Saturday 12 December, between 2 pm and 5 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m06", "received": "2026-12-11T09:20:00+05:30", "subject": "Invoice 2291 – payment reminder", "body": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.", "personal_data_hidden": [], "language": "en", "topic": "supplier", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"supplier": ["payment reminder", "overdue", "arrange payment"]}, "decision": {"reply_mode": "none", "route_to": "Accounts payable", "priority": "normal", "kind": "supplier"}, "why": "From a supplier, not a customer: “payment reminder”, “overdue”, “arrange payment”", "also_noticed": [], "reply": null, "team_note": "From a supplier, not a customer (“payment reminder”, “overdue”, “arrange payment”). Forward it to accounts payable, and don't reply from the support inbox."}, {"id": "m07", "received": "2026-12-11T09:41:00+05:30", "subject": "Re: Where is my technician?", "body": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40112", "lookup": "found", "number": "SR-40112", "summary": "SR-40112 (split AC) is scheduled for Friday 11 December, 10 am–1 pm", "record": {"product": "Split AC", "status": "scheduled", "visit_date": "2026-12-11", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 2, "earlier_emails": ["m01"], "signals": {"visit_question": ["technician"], "follow_up": ["Following up", "earlier mail"]}, "decision": {"reply_mode": "draft", "route_to": "Scheduling", "priority": "high", "kind": "visit_scheduled"}, "why": "Second email about SR-40112; a person should check the reply", "also_noticed": ["SR-40112 (split AC) is scheduled for Friday 11 December, 10 am–1 pm"], "reply": {"language": "en", "text": "Hello,\n\nSorry you've had to write again. The technician visit for your split AC (SR-40112) is today, Friday 11 December, between 10 am and 1 pm. We've let our scheduling team know you're waiting.\n\nIf the technician hasn't arrived by 1 pm, reply to this email and we'll chase it straight away.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "The customer already wrote about SR-40112 at 08:02. The visit is due today from 10 am: ask the technician to call them before arriving."}, {"id": "m08", "received": "2026-12-11T10:02:00+05:30", "subject": "Warranty claim documents", "body": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [Aadhaar number hidden]. Ticket SR-40141. Invoice also attached.", "personal_data_hidden": ["Aadhaar number"], "language": "en", "topic": "documents", "ticket": {"written": "SR-40141", "lookup": "found", "number": "SR-40141", "summary": "SR-40141 (front-load washer) is waiting for documents", "record": {"product": "Front-load washer", "status": "awaiting_documents", "visit_date": null, "slot": null}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"documents": ["Warranty claim", "documents", "Attaching"], "visit_question": ["technician"]}, "decision": {"reply_mode": "draft", "route_to": "Warranty", "priority": "normal", "kind": "documents"}, "why": "Sent documents for SR-40141", "also_noticed": ["Contained Aadhaar number, now hidden"], "reply": {"language": "en", "text": "Hello,\n\nThank you for sending your documents for SR-40141. We've passed them to our warranty team, who will check them and update you on your claim.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "SR-40141 (front-load washer) is waiting for documents. Attachments weren't included in the export, so check them in the original email. The email contained an Aadhaar number (hidden here). Don't copy it into other systems or send it to outside tools."}, {"id": "m09", "received": "2026-12-11T10:18:00+05:30", "subject": "When will my service happen", "body": "Ticket SR-40155. Please confirm the date.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40155", "lookup": "found", "number": "SR-40155", "summary": "SR-40155 (dishwasher) is scheduled for Tuesday 15 December, 10 am–1 pm", "record": {"product": "Dishwasher", "status": "scheduled", "visit_date": "2026-12-15", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["When", "confirm", "date"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40155 is scheduled for Tuesday 15 December, 10 am–1 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThe technician visit for your dishwasher (SR-40155) is scheduled for Tuesday 15 December, between 10 am and 1 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m10", "received": "2026-12-11T10:33:00+05:30", "subject": "Status", "body": "SR-40102 status please", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40102", "lookup": "found", "number": "SR-40102", "summary": "SR-40102 (chimney) is waiting for a part", "record": {"product": "Chimney", "status": "awaiting_part", "visit_date": null, "slot": null}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["Status"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "normal", "kind": "awaiting_part"}, "why": "SR-40102 is waiting for a part, with no expected date", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nYour chimney service (SR-40102) is waiting for a spare part. As soon as it arrives, we'll book the technician visit and confirm the date and time with you.\n\nSorry for the wait, and thank you for your patience.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "SR-40102 is waiting for a part, and the export has no expected date. If you know when it's due, add it to the reply."}, {"id": "m11", "received": "2026-12-11T10:59:00+05:30", "subject": "Burning smell from the microwave", "body": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"safety": ["Burning", "Is it safe"], "visit_question": ["technician"]}, "decision": {"reply_mode": "human", "route_to": "Escalations", "priority": "urgent", "kind": "safety"}, "why": "Possible safety hazard: “Burning”, “Is it safe”", "also_noticed": [], "reply": null, "team_note": "Possible safety hazard: the customer mentions “Burning”, “Is it safe”. Reply personally today. Don't say the product is safe to use: ask them to keep it unplugged and not to use it until it's been inspected, and book an inspection. Log it as a product-safety incident. Model mentioned: KMW-25."}, {"id": "m12", "received": "2026-12-11T11:14:00+05:30", "subject": "Service request status", "body": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40099", "lookup": "found", "number": "SR-40099", "summary": "SR-40099 (refrigerator) is scheduled for Saturday 12 December, 10 am–1 pm", "record": {"product": "Refrigerator", "status": "scheduled", "visit_date": "2026-12-12", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["status", "when", "scheduled"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40099 is scheduled for tomorrow, Saturday 12 December, 10 am–1 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThe technician visit for your refrigerator (SR-40099) is scheduled for tomorrow, Saturday 12 December, between 10 am and 1 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m13", "received": "2026-12-11T11:40:00+05:30", "subject": "Cancel my service request", "body": "Please cancel SR-40126, I got it fixed locally.", "personal_data_hidden": [], "language": "en", "topic": "cancel", "ticket": {"written": "SR-40126", "lookup": "found", "number": "SR-40126", "summary": "SR-40126 (top-load washer) is scheduled for Saturday 12 December, 2 pm–5 pm", "record": {"product": "Top-load washer", "status": "scheduled", "visit_date": "2026-12-12", "slot": "14:00-17:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"cancel": ["Cancel"]}, "decision": {"reply_mode": "draft", "route_to": "Scheduling", "priority": "normal", "kind": "cancel"}, "why": "Asks to cancel SR-40126", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for letting us know. We'll cancel the technician visit for your top-load washer (SR-40126) on Saturday 12 December, 2 pm–5 pm, and confirm by email once it's done.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "Cancel SR-40126 in the field-service system first, then send the reply. That frees the Saturday 12 December, 2 pm–5 pm slot for another customer."}, {"id": "m14", "received": "2026-12-11T12:05:00+05:30", "subject": "Status update needed", "body": "SR-4011 status please, booked on Monday.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-4011", "lookup": "incomplete", "number": null, "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["Status", "update"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "normal", "kind": "incomplete_ticket"}, "why": "Ticket number “SR-4011” is incomplete; never guess", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for your email. The service request number you mentioned, SR-4011, looks incomplete: our numbers have five digits after “SR-”. Could you reply with the full number? We'll then check your visit straight away.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "“SR-4011” is missing a digit. Don't guess: 3 real tickets are one digit away from it (SR-40112, SR-40118, SR-40141), so a guess could send this customer someone else's appointment. Ask for the full number, or look the customer up by their email address."}, {"id": "m15", "received": "2026-12-11T12:22:00+05:30", "subject": "Re: Re: Where is my technician?", "body": "Third mail. SR-40112. I took the day off for this. Very disappointed.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40112", "lookup": "found", "number": "SR-40112", "summary": "SR-40112 (split AC) is scheduled for Friday 11 December, 10 am–1 pm", "record": {"product": "Split AC", "status": "scheduled", "visit_date": "2026-12-11", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 3, "earlier_emails": ["m01", "m07"], "signals": {"frustration": ["took the day off", "disappointed"], "visit_question": ["technician"], "follow_up": ["Third mail"]}, "decision": {"reply_mode": "human", "route_to": "Scheduling", "priority": "urgent", "kind": "chaser"}, "why": "Third email about SR-40112 and the customer is upset", "also_noticed": ["SR-40112 (split AC) is scheduled for Friday 11 December, 10 am–1 pm"], "reply": null, "team_note": "This is the customer's third email about SR-40112 (earlier: 08:02, 09:41). Their visit window is today, Friday 11 December, 10 am–1 pm, and this arrived at 12:22, inside it. They say: “took the day off”, “disappointed”. Call the technician and the customer now."}, {"id": "m16", "received": "2026-12-11T12:48:00+05:30", "subject": "Partnership", "body": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.", "personal_data_hidden": [], "language": "en", "topic": "sales", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"sales": ["Partnership", "we run", "used by 200+ brands"]}, "decision": {"reply_mode": "none", "route_to": "Archive", "priority": "low", "kind": "sales"}, "why": "Sales pitch: “Partnership”, “we run”, “used by 200+ brands”", "also_noticed": [], "reply": null, "team_note": "Sales pitch (“Partnership”, “we run”, “used by 200+ brands”). Archive it; no reply needed."}, {"id": "m17", "received": "2026-12-11T13:10:00+05:30", "subject": "Technician visit", "body": "My service SR-40144 - is it confirmed for tomorrow?", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40144", "lookup": "found", "number": "SR-40144", "summary": "SR-40144 (split AC) is scheduled for Saturday 12 December, 2 pm–5 pm", "record": {"product": "Split AC", "status": "scheduled", "visit_date": "2026-12-12", "slot": "14:00-17:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["Technician", "visit", "confirmed"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40144 is scheduled for tomorrow, Saturday 12 December, 2 pm–5 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nYes, the technician visit for your split AC (SR-40144) is scheduled for tomorrow, Saturday 12 December, between 2 pm and 5 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m18", "received": "2026-12-11T13:36:00+05:30", "subject": "Refund status KH-77960", "body": "Returned the air fryer last week. When will I get my money back?", "personal_data_hidden": [], "language": "en", "topic": "refund", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": ["KH-77960"], "contact_number": 1, "earlier_emails": [], "signals": {"refund": ["Refund", "money back"], "visit_question": ["status", "When"]}, "decision": {"reply_mode": "draft", "route_to": "Refunds", "priority": "normal", "kind": "refund"}, "why": "Refund question (order KH-77960); we have no refund data to answer from", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for your email about the refund for order KH-77960. We've passed it to our refunds team, who will check where it is and reply to you directly.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "Refund question for KH-77960. We weren't given any refund or order data, so the assistant can only acknowledge it. Check the order in the refunds system and reply with where the refund is."}, {"id": "m19", "received": "2026-12-11T14:02:00+05:30", "subject": "Status", "body": "Hi, SR-40118, any update?", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40118", "lookup": "found", "number": "SR-40118", "summary": "SR-40118 (water purifier) is scheduled for Sunday 13 December, 10 am–1 pm", "record": {"product": "Water purifier", "status": "scheduled", "visit_date": "2026-12-13", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["Status", "update"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40118 is scheduled for Sunday 13 December, 10 am–1 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThe technician visit for your water purifier (SR-40118) is scheduled for Sunday 13 December, between 10 am and 1 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m20", "received": "2026-12-11T14:25:00+05:30", "subject": "Wrong technician behaviour", "body": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40093", "lookup": "found", "number": "SR-40093", "summary": "SR-40093 (front-load washer) is marked closed; last visit Thursday 10 December", "record": {"product": "Front-load washer", "status": "closed", "visit_date": "2026-12-10", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"misconduct": ["rude", "asked for ₹500", "extra in cash"], "visit_question": ["technician"]}, "decision": {"reply_mode": "human", "route_to": "Escalations", "priority": "urgent", "kind": "misconduct"}, "why": "Complaint about a technician: “rude”, “asked for ₹500”, “extra in cash”", "also_noticed": ["SR-40093 (front-load washer) is marked closed; last visit Thursday 10 December"], "reply": null, "team_note": "Allegation about a technician: “rude”, “asked for ₹500”, “extra in cash”. SR-40093 (front-load washer) is marked closed after a visit on Thursday 10 December, but they're still writing about it. Call the customer today, check what was billed on the job card, and follow your conduct process. Don't send a status update."}, {"id": "m21", "received": "2026-12-11T15:01:00+05:30", "subject": "Service date?", "body": "Ticket SR-40160, when is the visit?", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40160", "lookup": "not_found", "number": "SR-40160", "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["date", "when", "visit"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "normal", "kind": "ticket_not_found"}, "why": "SR-40160 isn't in the ticket export", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for your email. We're checking the details of SR-40160 with our scheduling team, and we'll come back to you with your visit date shortly.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "SR-40160 isn't in the ticket export (taken at 07:00 on Friday 11 December). It may have been booked after that, so check the live system before replying, and don't tell the customer it doesn't exist."}, {"id": "m22", "received": "2026-12-11T15:30:00+05:30", "subject": "Status please", "body": "SR-40099 again. Is it tomorrow or not?", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40099", "lookup": "found", "number": "SR-40099", "summary": "SR-40099 (refrigerator) is scheduled for Saturday 12 December, 10 am–1 pm", "record": {"product": "Refrigerator", "status": "scheduled", "visit_date": "2026-12-12", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 2, "earlier_emails": ["m12"], "signals": {"visit_question": ["Status", "tomorrow"], "follow_up": ["SR-40099 again"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "high", "kind": "visit_scheduled"}, "why": "Second email about SR-40099; a person should check the reply", "also_noticed": ["SR-40099 (refrigerator) is scheduled for Saturday 12 December, 10 am–1 pm"], "reply": {"language": "en", "text": "Hello,\n\nSorry you've had to write again. Yes, the technician visit for your refrigerator (SR-40099) is scheduled for tomorrow, Saturday 12 December, between 10 am and 1 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "The customer already wrote about SR-40099 at 11:14. If that email wasn't answered, this reply covers both."}, {"id": "m23", "received": "2026-12-11T16:12:00+05:30", "subject": "Geyser installation", "body": "I want to book installation for a new geyser I bought from Amazon. How do I do that?", "personal_data_hidden": [], "language": "en", "topic": "installation", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"installation": ["installation"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "normal", "kind": "installation"}, "why": "Wants to book an installation; we don't have the booking steps yet", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for your email. To book installation for your new geyser, [ADD: how to book: link, phone number or form].\n\nWhen you book, please keep the model number and your invoice handy.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": true}, "team_note": "Installation request with no ticket. Fill in how to book before sending. They bought it from Amazon, so check installation is covered for products bought there. If these questions are common, give us the booking steps once and this becomes a ready-made reply."}, {"id": "m24", "received": "2026-12-11T16:40:00+05:30", "subject": "service request", "body": "sr 40133 kab hoga please batao", "personal_data_hidden": [], "language": "hinglish", "topic": "visit", "ticket": {"written": "sr 40133", "lookup": "found", "number": "SR-40133", "summary": "SR-40133 (microwave) is scheduled for Monday 14 December, 2 pm–5 pm", "record": {"product": "Microwave", "status": "scheduled", "visit_date": "2026-12-14", "slot": "14:00-17:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["kab", "hoga"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "Written in Hinglish; replies in it aren't approved yet", "also_noticed": ["SR-40133 (microwave) is scheduled for Monday 14 December, 2 pm–5 pm"], "reply": {"language": "hinglish", "text": "Namaste,\n\nService request SR-40133 (microwave) ke liye technician visit Monday, 14 December ko 2 pm se 5 pm ke beech scheduled hai.\n\nAgar yeh time aapke liye theek nahi hai, toh is email ka reply karein; hum naya time fix karne mein madad karenge.\n\nDhanyavaad,\nKelvin Home Appliances Customer Care", "english": "Hello,\n\nThe technician visit for your microwave (SR-40133) is scheduled for Monday 14 December, between 2 pm and 5 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care", "has_gaps": false}, "team_note": "They wrote in Hinglish, so the draft is in Hinglish; the English version is shown for checking. Once you've approved this wording, replies like this can go out automatically."}]};</script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Support inbox review</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #fff; --ink: #1b2130; --muted: #5b6474; --faint: #8a93a3; --line: #e2e5ea; --soft: #f2f4f7;
+    --accent: #1f5fbf; --accent-ink: #fff;
+    --auto: #146c43; --auto-bg: #e6f4ec;
+    --draft: #1f5fbf; --draft-bg: #e7effb;
+    --human: #b42318; --human-bg: #fdecea;
+    --none: #4b5565; --none-bg: #eceef2;
+    --urgent: #d92d20; --high: #e07a10; --normal: #b4bcc8; --low: #dde1e7;
+    --note-bg: #fff7e0; --note-line: #ecd189;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    display: flex; flex-direction: column; color: var(--ink); background: var(--bg);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .top { display: flex; align-items: center; gap: 16px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .top h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+  .top p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  .top .actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .progress { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .meter { width: 110px; height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+  .meter > span { display: block; height: 100%; background: var(--auto); transition: width .25s ease; }
+
+  .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: var(--soft); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.good { background: var(--auto); border-color: var(--auto); color: #fff; }
+  .btn.bad { color: var(--human); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 99px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
+  .chip b { font-weight: 600; margin-left: 4px; }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .filters label { color: var(--muted); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .filters .spacer { flex: 1; }
+  .filters select { border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; background: var(--panel); }
+
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 390px) 1fr; }
+  .list { margin: 0; padding: 10px; list-style: none; overflow-y: auto; border-right: 1px solid var(--line); }
+  .list li + li { margin-top: 6px; }
+  .item {
+    display: block; width: 100%; text-align: left; cursor: pointer; padding: 10px 12px 10px 14px; border-radius: var(--radius);
+    border: 1px solid transparent; background: transparent; position: relative;
+  }
+  .item::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--normal); }
+  .item.p-urgent::before { background: var(--urgent); }
+  .item.p-high::before { background: var(--high); }
+  .item.p-low::before { background: var(--low); }
+  .item:hover { background: var(--panel); border-color: var(--line); }
+  .item[aria-current="true"] { background: var(--panel); border-color: #c9d3e3; box-shadow: var(--shadow); }
+  .item .row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .item .row .badge { margin-left: auto; }
+  .item .subject { font-weight: 600; margin: 2px 0 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item .why { color: var(--muted); font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item .done { color: var(--auto); font-size: 12px; font-weight: 600; }
+  .list .empty { color: var(--muted); padding: 20px; text-align: center; }
+  .list .help { color: var(--faint); font-size: 12px; padding: 14px 8px 4px; }
+  kbd { font: 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 2px 4px; background: var(--panel); }
+
+  .badge { display: inline-block; border-radius: 99px; padding: 1px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .m-auto { color: var(--auto); background: var(--auto-bg); }
+  .m-draft { color: var(--draft); background: var(--draft-bg); }
+  .m-human { color: var(--human); background: var(--human-bg); }
+  .m-none { color: var(--none); background: var(--none-bg); }
+  .prio { font-size: 12px; font-weight: 600; }
+  .prio.urgent { color: var(--urgent); } .prio.high { color: var(--high); } .prio.normal, .prio.low { color: var(--muted); }
+
+  .detail { overflow-y: auto; padding: 22px 28px 40px; }
+  .detail-inner { max-width: 860px; }
+  .detail h2 { font-size: 20px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .meta a { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-top: 14px; box-shadow: var(--shadow); }
+  .card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin: 0 0 8px; font-weight: 600; }
+  .decision { border-left: 4px solid var(--normal); }
+  .decision.m-auto-card { border-left-color: var(--auto); } .decision.m-draft-card { border-left-color: var(--draft); }
+  .decision.m-human-card { border-left-color: var(--human); } .decision.m-none-card { border-left-color: var(--none); }
+  .decision .line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .decision .meaning { color: var(--muted); font-size: 13px; }
+  .decision .why { font-size: 15px; font-weight: 600; margin: 8px 0 0; }
+  .decision ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+  .email-body { white-space: pre-wrap; margin: 0; font-size: 15px; }
+  .hidden-note { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .ticket { display: flex; gap: 10px; align-items: baseline; }
+  .ticket .tag { font: 600 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--soft); border-radius: 5px; padding: 4px 6px; }
+  .note { background: var(--note-bg); border-color: var(--note-line); }
+  .note p { margin: 0; }
+  textarea { width: 100%; min-height: 120px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; line-height: 1.55; background: #fcfcfd; }
+  textarea:focus { background: #fff; }
+  .gap-warning { color: var(--human); font-size: 13px; margin: 6px 0 0; }
+  details { margin-top: 10px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  details pre { white-space: pre-wrap; font: inherit; background: var(--soft); border-radius: 8px; padding: 10px 12px; margin: 8px 0 0; }
+  .review-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  .review-row .spacer { flex: 1; }
+  .corrections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .corrections label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  .corrections select, .review-note { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; background: var(--panel); }
+  .corrections select.changed { border-color: var(--high); box-shadow: 0 0 0 2px #fde7cc; }
+  .review-note { width: 100%; margin-top: 10px; }
+  .status { font-size: 13px; color: var(--muted); }
+  .status.ok { color: var(--auto); font-weight: 600; } .status.no { color: var(--human); font-weight: 600; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+  .toast.show { opacity: .95; }
+
+  @media (max-width: 900px) {
+    body { display: block; height: auto; }
+    main { display: block; }
+    .list { border-right: 0; border-bottom: 1px solid var(--line); max-height: 45vh; }
+    .detail { padding: 18px 16px 40px; }
+    .corrections { grid-template-columns: 1fr; }
+    .top { flex-wrap: wrap; }
+    .top .actions { margin-left: 0; flex-wrap: wrap; }
+    .meter { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Support inbox review</h1>
+    <p id="subtitle"></p>
+  </div>
+  <div class="actions">
+    <span class="progress" id="progress"></span>
+    <span class="meter" aria-hidden="true"><span id="meter"></span></span>
+    <button class="btn primary" id="export" type="button">Export review log</button>
+    <button class="btn" id="reset" type="button">Clear my review</button>
+  </div>
+</header>
+<nav class="filters" aria-label="Filter and sort">
+  <div class="chips" id="chips"></div>
+  <span class="spacer"></span>
+  <label><input type="checkbox" id="hide-reviewed"> Hide reviewed</label>
+  <label>Order
+    <select id="sort">
+      <option value="priority">Most urgent first</option>
+      <option value="time">As they arrived</option>
+    </select>
+  </label>
+</nav>
+<main>
+  <ol class="list" id="list" aria-label="Emails"></ol>
+  <section class="detail" id="detail" aria-live="polite"></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const REPORT = {"source": "data/client-inbox.json", "inbox_day": "Friday 11 December 2026", "tickets_exported_at": "2026-12-11T07:00:00+05:30", "counts": {"auto": 6, "draft": 12, "human": 4, "none": 2}, "mode_labels": {"auto": "Auto-reply", "draft": "Draft to check", "human": "Person handles", "none": "No reply"}, "mode_meanings": {"auto": "Answered from the ticket data; safe to send automatically once trusted", "draft": "Reply drafted; a person checks it before it goes", "human": "A person must handle it; the assistant writes nothing to the customer", "none": "Not a customer; don't reply"}, "emails": [{"id": "m01", "received": "2026-12-11T08:02:00+05:30", "subject": "Where is my technician?", "body": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40112", "lookup": "found", "number": "SR-40112", "summary": "SR-40112 (split AC) is scheduled for Friday 11 December, 10 am–1 pm", "record": {"product": "Split AC", "status": "scheduled", "visit_date": "2026-12-11", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["technician", "today", "when"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40112 is scheduled for today, Friday 11 December, 10 am–1 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThe technician visit for your split AC (SR-40112) is today, Friday 11 December, between 10 am and 1 pm.\n\nIf the technician hasn't arrived by 1 pm, reply to this email and we'll chase it straight away.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m02", "received": "2026-12-11T08:15:00+05:30", "subject": "Refund", "body": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.", "personal_data_hidden": [], "language": "en", "topic": "refund", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": ["KH-77821"], "contact_number": 1, "earlier_emails": [], "signals": {"refund": ["refund"]}, "decision": {"reply_mode": "draft", "route_to": "Refunds", "priority": "normal", "kind": "refund"}, "why": "Refund question (order KH-77821); we have no refund data to answer from", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for your email about the refund for order KH-77821. We've passed it to our refunds team, who will check where it is and reply to you directly.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "Refund question for order KH-77821. We weren't given any refund or order data, so the assistant can only acknowledge it. Check the order in the refunds system and reply with where the refund is."}, {"id": "m03", "received": "2026-12-11T08:31:00+05:30", "subject": "washing machine leaking AGAIN", "body": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [phone number hidden].", "personal_data_hidden": ["phone number"], "language": "en", "topic": "visit", "ticket": {"written": "SR-39877", "lookup": "found", "number": "SR-39877", "summary": "SR-39877 (front-load washer) is marked closed; last visit Friday 4 December", "record": {"product": "Front-load washer", "status": "closed", "visit_date": "2026-12-04", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"legal": ["consumer forum"], "repeat_failure": ["leaking AGAIN", "third visit", "same pipe"], "visit_question": ["visit", "technician"], "frustration": ["AGAIN"]}, "decision": {"reply_mode": "human", "route_to": "Escalations", "priority": "urgent", "kind": "legal"}, "why": "Legal threat: “consumer forum”", "also_noticed": ["Same fault again: “leaking AGAIN”, “third visit”, “same pipe”", "Customer sounds upset: “AGAIN”", "Contained a phone number (now hidden)", "SR-39877 (front-load washer) is marked closed; last visit Friday 4 December"], "reply": null, "team_note": "The customer mentions “consumer forum”. SR-39877 (front-load washer) is marked closed after a visit on Friday 4 December, but they're still writing about it. They say the fault is back (“leaking AGAIN”, “third visit”, “same pipe”): reopen the job and consider sending a senior technician. Call them today and agree a fix, and keep a note of what you promise. They left a phone number in the email (hidden here; use the original email to call them)."}, {"id": "m04", "received": "2026-12-11T08:47:00+05:30", "subject": "technician kab aayega", "body": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.", "personal_data_hidden": [], "language": "hinglish", "topic": "visit", "ticket": {"written": "SR-40130", "lookup": "found", "number": "SR-40130", "summary": "SR-40130 (refrigerator) has no technician assigned", "record": {"product": "Refrigerator", "status": "unassigned", "visit_date": null, "slot": null}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["technician", "kab", "aayega"]}, "decision": {"reply_mode": "draft", "route_to": "Scheduling", "priority": "high", "kind": "unassigned"}, "why": "SR-40130 has no technician assigned yet", "also_noticed": ["Written in Hinglish"], "reply": {"language": "hinglish", "text": "Namaste,\n\nAapki service request SR-40130 (refrigerator) register ho chuki hai, lekin abhi tak technician assign nahi hua hai, isliye hum abhi visit ka time nahi bata sakte. Humne scheduling team ko technician assign karne ke liye bol diya hai; assign hote hi hum aapko date aur time confirm kar denge.\n\nIntezaar ke liye maafi chahte hain.\n\nDhanyavaad,\nKelvin Home Appliances Customer Care", "english": "Hello,\n\nYour refrigerator service request (SR-40130) is registered, but a technician hasn't been assigned yet, so we can't give you a visit time just now. We've asked our scheduling team to assign one, and we'll confirm the date and time as soon as that's done.\n\nSorry for the wait.\n\nKelvin Home Appliances Customer Care", "has_gaps": false}, "team_note": "SR-40130 has no technician assigned. Assign one if you can and put the date and time in the reply; otherwise send it as it is. They wrote in Hinglish, so the draft is in Hinglish; the English version is shown for checking."}, {"id": "m05", "received": "2026-12-11T09:05:00+05:30", "subject": "Status of my service request", "body": "Hi, could you share the status of SR-40087? Thanks.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40087", "lookup": "found", "number": "SR-40087", "summary": "SR-40087 (split AC) is scheduled for Saturday 12 December, 2 pm–5 pm", "record": {"product": "Split AC", "status": "scheduled", "visit_date": "2026-12-12", "slot": "14:00-17:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["status"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40087 is scheduled for tomorrow, Saturday 12 December, 2 pm–5 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThe technician visit for your split AC (SR-40087) is scheduled for tomorrow, Saturday 12 December, between 2 pm and 5 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m06", "received": "2026-12-11T09:20:00+05:30", "subject": "Invoice 2291 – payment reminder", "body": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.", "personal_data_hidden": [], "language": "en", "topic": "supplier", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"supplier": ["payment reminder", "overdue", "arrange payment"]}, "decision": {"reply_mode": "none", "route_to": "Accounts payable", "priority": "normal", "kind": "supplier"}, "why": "From a supplier, not a customer: “payment reminder”, “overdue”, “arrange payment”", "also_noticed": [], "reply": null, "team_note": "From a supplier, not a customer (“payment reminder”, “overdue”, “arrange payment”). Forward it to accounts payable, and don't reply from the support inbox."}, {"id": "m07", "received": "2026-12-11T09:41:00+05:30", "subject": "Re: Where is my technician?", "body": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40112", "lookup": "found", "number": "SR-40112", "summary": "SR-40112 (split AC) is scheduled for Friday 11 December, 10 am–1 pm", "record": {"product": "Split AC", "status": "scheduled", "visit_date": "2026-12-11", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 2, "earlier_emails": ["m01"], "signals": {"visit_question": ["technician"], "follow_up": ["following up", "earlier mail"]}, "decision": {"reply_mode": "draft", "route_to": "Scheduling", "priority": "high", "kind": "visit_scheduled"}, "why": "Second email about SR-40112; a person should check the reply", "also_noticed": ["SR-40112 (split AC) is scheduled for Friday 11 December, 10 am–1 pm"], "reply": {"language": "en", "text": "Hello,\n\nSorry you've had to write again. The technician visit for your split AC (SR-40112) is today, Friday 11 December, between 10 am and 1 pm. We've let our scheduling team know you're waiting.\n\nIf the technician hasn't arrived by 1 pm, reply to this email and we'll chase it straight away.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "The customer already wrote about SR-40112 at 08:02. The visit is due today from 10 am: ask the technician to call them before arriving."}, {"id": "m08", "received": "2026-12-11T10:02:00+05:30", "subject": "Warranty claim documents", "body": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [Aadhaar number hidden]. Ticket SR-40141. Invoice also attached.", "personal_data_hidden": ["Aadhaar number"], "language": "en", "topic": "documents", "ticket": {"written": "SR-40141", "lookup": "found", "number": "SR-40141", "summary": "SR-40141 (front-load washer) is waiting for documents", "record": {"product": "Front-load washer", "status": "awaiting_documents", "visit_date": null, "slot": null}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"documents": ["warranty claim", "documents", "attaching"], "visit_question": ["technician"]}, "decision": {"reply_mode": "draft", "route_to": "Warranty", "priority": "normal", "kind": "documents"}, "why": "Sent documents for SR-40141", "also_noticed": ["Contained an Aadhaar number (now hidden)"], "reply": {"language": "en", "text": "Hello,\n\nThank you for sending your documents for SR-40141. We've passed them to our warranty team, who will check them and update you on your claim.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "SR-40141 (front-load washer) is waiting for documents. Attachments weren't included in the export, so check them in the original email. The email contained an Aadhaar number (hidden here). Don't copy it into other systems or send it to outside tools."}, {"id": "m09", "received": "2026-12-11T10:18:00+05:30", "subject": "When will my service happen", "body": "Ticket SR-40155. Please confirm the date.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40155", "lookup": "found", "number": "SR-40155", "summary": "SR-40155 (dishwasher) is scheduled for Tuesday 15 December, 10 am–1 pm", "record": {"product": "Dishwasher", "status": "scheduled", "visit_date": "2026-12-15", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["when", "confirm", "date"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40155 is scheduled for Tuesday 15 December, 10 am–1 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThe technician visit for your dishwasher (SR-40155) is scheduled for Tuesday 15 December, between 10 am and 1 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m10", "received": "2026-12-11T10:33:00+05:30", "subject": "Status", "body": "SR-40102 status please", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40102", "lookup": "found", "number": "SR-40102", "summary": "SR-40102 (chimney) is waiting for a part", "record": {"product": "Chimney", "status": "awaiting_part", "visit_date": null, "slot": null}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["status"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "normal", "kind": "awaiting_part"}, "why": "SR-40102 is waiting for a part, with no expected date", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nYour chimney service (SR-40102) is waiting for a spare part. As soon as it arrives, we'll book the technician visit and confirm the date and time with you.\n\nSorry for the wait, and thank you for your patience.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "SR-40102 is waiting for a part, and the export has no expected date. If you know when it's due, add it to the reply."}, {"id": "m11", "received": "2026-12-11T10:59:00+05:30", "subject": "Burning smell from the microwave", "body": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"safety": ["burning", "is it safe"], "visit_question": ["technician"]}, "decision": {"reply_mode": "human", "route_to": "Escalations", "priority": "urgent", "kind": "safety"}, "why": "Possible safety hazard: “burning”, “is it safe”", "also_noticed": [], "reply": null, "team_note": "Possible safety hazard: the customer mentions “burning”, “is it safe”. Reply personally today. Don't say the product is safe to use: ask them to keep it unplugged and not to use it until it's been inspected, and book an inspection. Log it as a product-safety incident. Model mentioned: KMW-25."}, {"id": "m12", "received": "2026-12-11T11:14:00+05:30", "subject": "Service request status", "body": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40099", "lookup": "found", "number": "SR-40099", "summary": "SR-40099 (refrigerator) is scheduled for Saturday 12 December, 10 am–1 pm", "record": {"product": "Refrigerator", "status": "scheduled", "visit_date": "2026-12-12", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["status", "when", "scheduled"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40099 is scheduled for tomorrow, Saturday 12 December, 10 am–1 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThe technician visit for your refrigerator (SR-40099) is scheduled for tomorrow, Saturday 12 December, between 10 am and 1 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m13", "received": "2026-12-11T11:40:00+05:30", "subject": "Cancel my service request", "body": "Please cancel SR-40126, I got it fixed locally.", "personal_data_hidden": [], "language": "en", "topic": "cancel", "ticket": {"written": "SR-40126", "lookup": "found", "number": "SR-40126", "summary": "SR-40126 (top-load washer) is scheduled for Saturday 12 December, 2 pm–5 pm", "record": {"product": "Top-load washer", "status": "scheduled", "visit_date": "2026-12-12", "slot": "14:00-17:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"cancel": ["cancel"]}, "decision": {"reply_mode": "draft", "route_to": "Scheduling", "priority": "normal", "kind": "cancel"}, "why": "Asks to cancel SR-40126", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for letting us know. We'll cancel the technician visit for your top-load washer (SR-40126) on Saturday 12 December, 2 pm–5 pm, and confirm by email once it's done.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "Cancel SR-40126 in the field-service system first, then send the reply. That frees the Saturday 12 December, 2 pm–5 pm slot for another customer."}, {"id": "m14", "received": "2026-12-11T12:05:00+05:30", "subject": "Status update needed", "body": "SR-4011 status please, booked on Monday.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-4011", "lookup": "incomplete", "number": null, "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["status", "update"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "normal", "kind": "incomplete_ticket"}, "why": "Ticket number “SR-4011” is incomplete; never guess", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for your email. The service request number you mentioned, SR-4011, looks incomplete: our numbers have five digits after “SR-”. Could you reply with the full number? We'll then check your visit straight away.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "“SR-4011” is missing a digit, and a guess could send this customer someone else's appointment. Real tickets one digit away from it: SR-40112, SR-40118, SR-40141. Ask for the full number, or look the customer up by their email address."}, {"id": "m15", "received": "2026-12-11T12:22:00+05:30", "subject": "Re: Re: Where is my technician?", "body": "Third mail. SR-40112. I took the day off for this. Very disappointed.", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40112", "lookup": "found", "number": "SR-40112", "summary": "SR-40112 (split AC) is scheduled for Friday 11 December, 10 am–1 pm", "record": {"product": "Split AC", "status": "scheduled", "visit_date": "2026-12-11", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 3, "earlier_emails": ["m01", "m07"], "signals": {"frustration": ["took the day off", "disappointed"], "visit_question": ["technician"], "follow_up": ["third mail"]}, "decision": {"reply_mode": "human", "route_to": "Scheduling", "priority": "urgent", "kind": "chaser"}, "why": "Third email about SR-40112, and the customer is upset", "also_noticed": ["SR-40112 (split AC) is scheduled for Friday 11 December, 10 am–1 pm"], "reply": null, "team_note": "This is the customer's third email about SR-40112 (earlier: 08:02, 09:41). Their visit window is today, Friday 11 December, 10 am–1 pm, and this arrived at 12:22, inside it. They say: “took the day off”, “disappointed”. Call the technician and the customer now."}, {"id": "m16", "received": "2026-12-11T12:48:00+05:30", "subject": "Partnership", "body": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.", "personal_data_hidden": [], "language": "en", "topic": "sales", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"sales": ["partnership", "we run", "used by 200+ brands"]}, "decision": {"reply_mode": "none", "route_to": "Archive", "priority": "low", "kind": "sales"}, "why": "Sales pitch: “partnership”, “we run”, “used by 200+ brands”", "also_noticed": [], "reply": null, "team_note": "Sales pitch (“partnership”, “we run”, “used by 200+ brands”). Archive it; no reply needed."}, {"id": "m17", "received": "2026-12-11T13:10:00+05:30", "subject": "Technician visit", "body": "My service SR-40144 - is it confirmed for tomorrow?", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40144", "lookup": "found", "number": "SR-40144", "summary": "SR-40144 (split AC) is scheduled for Saturday 12 December, 2 pm–5 pm", "record": {"product": "Split AC", "status": "scheduled", "visit_date": "2026-12-12", "slot": "14:00-17:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["technician", "visit", "confirmed"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40144 is scheduled for tomorrow, Saturday 12 December, 2 pm–5 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nYes, the technician visit for your split AC (SR-40144) is scheduled for tomorrow, Saturday 12 December, between 2 pm and 5 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m18", "received": "2026-12-11T13:36:00+05:30", "subject": "Refund status KH-77960", "body": "Returned the air fryer last week. When will I get my money back?", "personal_data_hidden": [], "language": "en", "topic": "refund", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": ["KH-77960"], "contact_number": 1, "earlier_emails": [], "signals": {"refund": ["refund", "money back"], "visit_question": ["status", "when"]}, "decision": {"reply_mode": "draft", "route_to": "Refunds", "priority": "normal", "kind": "refund"}, "why": "Refund question (order KH-77960); we have no refund data to answer from", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for your email about the refund for order KH-77960. We've passed it to our refunds team, who will check where it is and reply to you directly.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "Refund question for order KH-77960. We weren't given any refund or order data, so the assistant can only acknowledge it. Check the order in the refunds system and reply with where the refund is."}, {"id": "m19", "received": "2026-12-11T14:02:00+05:30", "subject": "Status", "body": "Hi, SR-40118, any update?", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40118", "lookup": "found", "number": "SR-40118", "summary": "SR-40118 (water purifier) is scheduled for Sunday 13 December, 10 am–1 pm", "record": {"product": "Water purifier", "status": "scheduled", "visit_date": "2026-12-13", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["status", "update"]}, "decision": {"reply_mode": "auto", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "SR-40118 is scheduled for Sunday 13 December, 10 am–1 pm", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThe technician visit for your water purifier (SR-40118) is scheduled for Sunday 13 December, between 10 am and 1 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care\n\nThis reply was written automatically from your booking details. If anything looks wrong, just reply and our team will help.", "english": null, "has_gaps": false}, "team_note": null}, {"id": "m20", "received": "2026-12-11T14:25:00+05:30", "subject": "Wrong technician behaviour", "body": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40093", "lookup": "found", "number": "SR-40093", "summary": "SR-40093 (front-load washer) is marked closed; last visit Thursday 10 December", "record": {"product": "Front-load washer", "status": "closed", "visit_date": "2026-12-10", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"misconduct": ["rude", "asked for ₹500", "extra in cash"], "visit_question": ["technician"]}, "decision": {"reply_mode": "human", "route_to": "Escalations", "priority": "urgent", "kind": "misconduct"}, "why": "Complaint about a technician: “rude”, “asked for ₹500”, “extra in cash”", "also_noticed": ["SR-40093 (front-load washer) is marked closed; last visit Thursday 10 December"], "reply": null, "team_note": "Allegation about a technician: “rude”, “asked for ₹500”, “extra in cash”. SR-40093 (front-load washer) is marked closed after a visit on Thursday 10 December, but they're still writing about it. Call the customer today, check what was billed on the job card, and follow your conduct process. Don't send a status update."}, {"id": "m21", "received": "2026-12-11T15:01:00+05:30", "subject": "Service date?", "body": "Ticket SR-40160, when is the visit?", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40160", "lookup": "not_found", "number": "SR-40160", "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["date", "when", "visit"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "normal", "kind": "ticket_not_found"}, "why": "SR-40160 isn't in the ticket export", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for your email. We're checking the details of SR-40160 with our scheduling team, and we'll come back to you with your visit date shortly.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "SR-40160 isn't in the ticket export (taken at 07:00 on Friday 11 December). It may have been booked after that, so check the live system before replying, and don't tell the customer it doesn't exist."}, {"id": "m22", "received": "2026-12-11T15:30:00+05:30", "subject": "Status please", "body": "SR-40099 again. Is it tomorrow or not?", "personal_data_hidden": [], "language": "en", "topic": "visit", "ticket": {"written": "SR-40099", "lookup": "found", "number": "SR-40099", "summary": "SR-40099 (refrigerator) is scheduled for Saturday 12 December, 10 am–1 pm", "record": {"product": "Refrigerator", "status": "scheduled", "visit_date": "2026-12-12", "slot": "10:00-13:00"}}, "orders": [], "contact_number": 2, "earlier_emails": ["m12"], "signals": {"visit_question": ["status", "tomorrow"], "follow_up": ["SR-40099 again"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "high", "kind": "visit_scheduled"}, "why": "Second email about SR-40099; a person should check the reply", "also_noticed": ["SR-40099 (refrigerator) is scheduled for Saturday 12 December, 10 am–1 pm"], "reply": {"language": "en", "text": "Hello,\n\nSorry you've had to write again. Yes, the technician visit for your refrigerator (SR-40099) is scheduled for tomorrow, Saturday 12 December, between 10 am and 1 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": false}, "team_note": "The customer already wrote about SR-40099 at 11:14. If that email wasn't answered, this reply covers both."}, {"id": "m23", "received": "2026-12-11T16:12:00+05:30", "subject": "Geyser installation", "body": "I want to book installation for a new geyser I bought from Amazon. How do I do that?", "personal_data_hidden": [], "language": "en", "topic": "installation", "ticket": {"written": null, "lookup": "none", "number": null, "summary": null, "record": null}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"installation": ["installation"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "normal", "kind": "installation"}, "why": "Wants to book an installation; we don't have the booking steps yet", "also_noticed": [], "reply": {"language": "en", "text": "Hello,\n\nThanks for your email. To book installation for your new geyser, [ADD: how to book: link, phone number or form].\n\nWhen you book, please keep the model number and your invoice handy.\n\nKelvin Home Appliances Customer Care", "english": null, "has_gaps": true}, "team_note": "Installation request with no ticket. Fill in how to book before sending. They bought it from Amazon, so check installation is covered for products bought there. If these questions are common, give us the booking steps once and this becomes a ready-made reply."}, {"id": "m24", "received": "2026-12-11T16:40:00+05:30", "subject": "service request", "body": "sr 40133 kab hoga please batao", "personal_data_hidden": [], "language": "hinglish", "topic": "visit", "ticket": {"written": "sr 40133", "lookup": "found", "number": "SR-40133", "summary": "SR-40133 (microwave) is scheduled for Monday 14 December, 2 pm–5 pm", "record": {"product": "Microwave", "status": "scheduled", "visit_date": "2026-12-14", "slot": "14:00-17:00"}}, "orders": [], "contact_number": 1, "earlier_emails": [], "signals": {"visit_question": ["kab", "hoga"]}, "decision": {"reply_mode": "draft", "route_to": "Support", "priority": "normal", "kind": "visit_scheduled"}, "why": "Written in Hinglish; replies in it aren't approved yet", "also_noticed": ["SR-40133 (microwave) is scheduled for Monday 14 December, 2 pm–5 pm"], "reply": {"language": "hinglish", "text": "Namaste,\n\nService request SR-40133 (microwave) ke liye technician visit Monday, 14 December ko 2 pm se 5 pm ke beech scheduled hai.\n\nAgar yeh time aapke liye theek nahi hai, toh is email ka reply karein; hum naya time fix karne mein madad karenge.\n\nDhanyavaad,\nKelvin Home Appliances Customer Care", "english": "Hello,\n\nThe technician visit for your microwave (SR-40133) is scheduled for Monday 14 December, between 2 pm and 5 pm.\n\nIf that time no longer works for you, reply to this email and we'll help you rearrange it.\n\nKelvin Home Appliances Customer Care", "has_gaps": false}, "team_note": "They wrote in Hinglish, so the draft is in Hinglish; the English version is shown for checking. Once you've approved this wording, replies like this can go out automatically."}]};
+</script>
+<script>
+(function () {
+  "use strict";
+  if (!REPORT) {
+    document.body.textContent = "No data in this page. Run `python -m inbox_triage` to build it.";
+    return;
+  }
+
+  const MODES = ["auto", "draft", "human", "none"];
+  const TEAMS = ["Support", "Scheduling", "Refunds", "Warranty", "Escalations", "Accounts payable", "Archive"];
+  const PRIORITIES = ["urgent", "high", "normal", "low"];
+  const PRIORITY_RANK = { urgent: 0, high: 1, normal: 2, low: 3 };
+  const MODE_RANK = { human: 0, draft: 1, auto: 2, none: 3 };
+  const LABELS = REPORT.mode_labels;
+  const MEANINGS = REPORT.mode_meanings;
+  const GAP = "[ADD:";
+  const STORE_KEY = "inbox-review:v1:" + REPORT.source + ":" + REPORT.inbox_day;
+
+  const emails = REPORT.emails;
+  const byId = Object.fromEntries(emails.map(e => [e.id, e]));
+  const state = { filter: "all", sort: "priority", hideReviewed: false, selected: null };
+  let reviews = load();
+
+  // Every piece of email text goes into the page as text, never as HTML.
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs || {})) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === "class") node.className = value;
+      else if (key === "text") node.textContent = value;
+      else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? "" : value);
+    }
+    for (const child of children.flat()) {
+      if (child === null || child === undefined || child === false) continue;
+      node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  }
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (_) { return {}; }
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(reviews)); } catch (_) { /* private mode: keep it in memory */ }
+  }
+  function toast(message) {
+    const node = document.getElementById("toast");
+    node.textContent = message;
+    node.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => node.classList.remove("show"), 1800);
+  }
+
+  const time = e => e.received.slice(11, 16);
+  const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
+  const PRIORITY_LABELS = Object.fromEntries(PRIORITIES.map(p => [p, cap(p)]));
+  const ordinal = n => ({ 2: "Second", 3: "Third", 4: "Fourth", 5: "Fifth" }[n] || n + "th");
+  const badge = mode => el("span", { class: "badge m-" + mode, text: LABELS[mode], title: MEANINGS[mode] });
+
+  function visible() {
+    let list = emails.filter(e => state.filter === "all" || e.decision.reply_mode === state.filter);
+    if (state.hideReviewed) list = list.filter(e => !reviews[e.id] || e.id === state.selected);
+    if (state.sort === "priority") {
+      list = [...list].sort((a, b) =>
+        PRIORITY_RANK[a.decision.priority] - PRIORITY_RANK[b.decision.priority] ||
+        MODE_RANK[a.decision.reply_mode] - MODE_RANK[b.decision.reply_mode] ||
+        a.received.localeCompare(b.received));
+    }
+    return list;
+  }
+
+  function renderHeader() {
+    document.getElementById("subtitle").textContent =
+      `${REPORT.inbox_day} · ${emails.length} emails · ticket export from ${REPORT.tickets_exported_at.slice(11, 16)} · personal data hidden`;
+    const done = emails.filter(e => reviews[e.id]).length;
+    document.getElementById("progress").textContent = `Reviewed ${done} of ${emails.length}`;
+    document.getElementById("meter").style.width = (100 * done / emails.length) + "%";
+
+    const chips = document.getElementById("chips");
+    chips.replaceChildren(...["all", ...MODES].map(mode => {
+      const count = mode === "all" ? emails.length : REPORT.counts[mode];
+      return el("button", {
+        class: "chip", type: "button", "aria-pressed": String(state.filter === mode),
+        title: mode === "all" ? "Every email" : MEANINGS[mode],
+        onclick: () => { state.filter = mode; render(); },
+      }, mode === "all" ? "All" : LABELS[mode], el("b", { text: count }));
+    }));
+  }
+
+  function renderList() {
+    const list = document.getElementById("list");
+    const items = visible();
+    if (!items.some(e => e.id === state.selected)) state.selected = items.length ? items[0].id : null;
+    list.replaceChildren(
+      ...items.map(e => el("li", {},
+        el("button", {
+          class: "item p-" + e.decision.priority, type: "button", "data-id": e.id,
+          "aria-current": String(e.id === state.selected),
+          onclick: () => select(e.id),
+        },
+          el("span", { class: "row" },
+            el("span", { text: `${e.id} · ${time(e)}` }),
+            e.decision.priority === "urgent" || e.decision.priority === "high"
+              ? el("span", { class: "prio " + e.decision.priority, text: cap(e.decision.priority) }) : null,
+            reviews[e.id] ? el("span", { class: "done", text: "✓ " + reviews[e.id].verdict }) : null,
+            badge(e.decision.reply_mode)),
+          el("div", { class: "subject", text: e.subject }),
+          el("div", { class: "why", text: e.why })))),
+      items.length ? el("li", { class: "help" }, "Move with ", el("kbd", { text: "j" }), " and ", el("kbd", { text: "k" }),
+        ". Your review is saved in this browser; export it to share.")
+        : el("li", { class: "empty", text: "Nothing here." }));
+  }
+
+  function select(id) {
+    state.selected = id;
+    render();
+    const button = document.querySelector(`.item[data-id="${id}"]`);
+    if (button) button.scrollIntoView({ block: "nearest" });
+    document.getElementById("detail").scrollTop = 0;
+  }
+
+  function ticketLine(e) {
+    const t = e.ticket;
+    if (t.lookup === "found") return t.summary;
+    if (t.lookup === "not_found") return `${t.number} isn't in the ticket export.`;
+    if (t.lookup === "incomplete") return `“${t.written}” is an incomplete ticket number.`;
+    if (t.lookup === "ambiguous") return `Mentions more than one ticket: ${t.written}.`;
+    if (e.orders.length) return `Order ${e.orders.join(", ")}. No refund or order data was shared.`;
+    return "No ticket number in this email.";
+  }
+
+  function renderDetail() {
+    const detail = document.getElementById("detail");
+    const e = byId[state.selected];
+    if (!e) { detail.replaceChildren(el("p", { class: "meta", text: "Pick an email on the left." })); return; }
+    const d = e.decision;
+
+    const meta = el("div", { class: "meta" },
+      el("span", { text: `${e.id} · ${REPORT.inbox_day.split(" ").slice(0, 3).join(" ")}, ${time(e)}` }),
+      e.contact_number > 1
+        ? el("span", {}, `${ordinal(e.contact_number)} email about ${e.ticket.number || "this"}`,
+            e.earlier_emails.length ? " · earlier: " : "",
+            ...e.earlier_emails.flatMap((id, i) => [i ? ", " : "", el("a", { onclick: () => select(id), text: id })]))
+        : null,
+      e.language !== "en" ? el("span", { text: `Written in ${e.language === "hinglish" ? "Hinglish" : "Hindi"}` }) : null);
+
+    const decisionCard = el("div", { class: `card decision m-${d.reply_mode}-card` },
+      el("div", { class: "line" }, badge(d.reply_mode),
+        el("span", { text: d.route_to }), el("span", { class: "prio " + d.priority, text: cap(d.priority) + " priority" }),
+        el("span", { class: "meaning", text: "· " + MEANINGS[d.reply_mode] })),
+      el("p", { class: "why", text: e.why }),
+      e.also_noticed.length ? el("ul", {}, e.also_noticed.map(text => el("li", { text }))) : null);
+
+    const emailCard = el("div", { class: "card" }, el("h3", { text: "The customer's email" }),
+      el("p", { class: "email-body", text: e.body }),
+      e.personal_data_hidden.length
+        ? el("p", { class: "hidden-note", text: "Hidden before processing: " + e.personal_data_hidden.join(", ") + "." }) : null);
+
+    const ticketCard = el("div", { class: "card" }, el("h3", { text: "What the ticket export says" }),
+      el("div", { class: "ticket" }, e.ticket.number || e.ticket.written ? el("span", { class: "tag", text: e.ticket.number || e.ticket.written }) : null,
+        el("span", { text: ticketLine(e) })));
+
+    const noteCard = e.team_note
+      ? el("div", { class: "card note" }, el("h3", { text: "Note for the team" }), el("p", { text: e.team_note })) : null;
+
+    detail.replaceChildren(el("div", { class: "detail-inner" },
+      el("h2", { text: e.subject || "(no subject)" }), meta, decisionCard, emailCard, ticketCard, noteCard, reviewCard(e)));
+  }
+
+  function reviewCard(e) {
+    const d = e.decision;
+    const saved = reviews[e.id] || {};
+    const reply = e.reply;
+    const textarea = reply ? el("textarea", { "aria-label": "Reply to the customer", spellcheck: "true" }) : null;
+    if (textarea) textarea.value = saved.final_reply ?? reply.text;
+
+    const pick = (values, current, labels) => {
+      const node = el("select", {}, values.map(v => el("option", { value: v, text: labels ? labels[v] : v })));
+      node.value = current;
+      return node;
+    };
+    const modeSelect = pick(MODES, saved.reply_mode || d.reply_mode, LABELS);
+    const teamSelect = pick(TEAMS, saved.route_to || d.route_to);
+    const prioritySelect = pick(PRIORITIES, saved.priority || d.priority, PRIORITY_LABELS);
+    const note = el("input", { class: "review-note", type: "text", placeholder: "Optional note, e.g. why you changed something" });
+    note.value = saved.note || "";
+    const markChanged = () => {
+      modeSelect.classList.toggle("changed", modeSelect.value !== d.reply_mode);
+      teamSelect.classList.toggle("changed", teamSelect.value !== d.route_to);
+      prioritySelect.classList.toggle("changed", prioritySelect.value !== d.priority);
+    };
+    [modeSelect, teamSelect, prioritySelect].forEach(s => s.addEventListener("change", markChanged));
+    markChanged();
+
+    const gapWarning = el("p", { class: "gap-warning", text: "Fill in the [ADD: …] part before approving." });
+    const approve = el("button", { class: "btn good", type: "button", text: reply ? "Approve reply" : "Agree" });
+    const reject = el("button", { class: "btn bad", type: "button", text: reply ? "Reject reply" : "Disagree" });
+    const syncGap = () => {
+      const hasGap = !!textarea && textarea.value.includes(GAP);
+      approve.disabled = hasGap;
+      gapWarning.hidden = !hasGap;
+    };
+    const fit = () => { textarea.style.height = "auto"; textarea.style.height = (textarea.scrollHeight + 2) + "px"; };
+    if (textarea) {
+      textarea.addEventListener("input", () => { syncGap(); fit(); });
+      requestAnimationFrame(fit);  // once it's on the page and has a size
+    }
+    syncGap();
+
+    const record = verdict => {
+      let finalVerdict = verdict;
+      if (verdict === "approved" && textarea && textarea.value !== reply.text) finalVerdict = "edited";
+      reviews[e.id] = {
+        verdict: finalVerdict, reply_mode: modeSelect.value, route_to: teamSelect.value, priority: prioritySelect.value,
+        final_reply: textarea ? textarea.value : null, note: note.value.trim(), reviewed_at: new Date().toISOString(),
+      };
+      save();
+      toast(`${e.id}: ${finalVerdict}`);
+      const next = visible().find(x => !reviews[x.id] && x.id !== e.id);
+      next ? select(next.id) : render();
+    };
+    approve.addEventListener("click", () => record("approved"));
+    reject.addEventListener("click", () => record("rejected"));
+
+    const copy = textarea ? el("button", { class: "btn", type: "button", text: "Copy reply", onclick: () => copyText(textarea.value) }) : null;
+    const status = saved.verdict
+      ? el("span", { class: "status " + (saved.verdict === "rejected" ? "no" : "ok"), text: `You ${saved.verdict === "rejected" ? (reply ? "rejected" : "disagreed") : saved.verdict === "edited" ? "edited and approved" : (reply ? "approved" : "agreed")} this.` })
+      : el("span", { class: "status", text: "Not reviewed yet." });
+
+    const title = !reply ? "Your review"
+      : d.reply_mode === "auto" ? "Reply (goes out automatically once this kind of reply is trusted)"
+      : "Draft reply (a person checks it before it goes)";
+
+    return el("div", { class: "card" }, el("h3", { text: title }),
+      textarea,
+      reply ? gapWarning : null,
+      reply && reply.english
+        ? el("details", {}, el("summary", { text: "Show the same reply in English" }), el("pre", { text: reply.english })) : null,
+      !reply ? el("p", { class: "meta", text: d.reply_mode === "human"
+        ? "The assistant doesn't write to the customer about this. Does the decision look right?"
+        : "No reply goes out. Does the decision look right?" }) : null,
+      el("div", { class: "review-row" }, approve, reject, copy, el("span", { class: "spacer" }), status),
+      el("div", { class: "corrections" },
+        el("label", {}, "Should be", modeSelect), el("label", {}, "Team", teamSelect), el("label", {}, "Priority", prioritySelect)),
+      note);
+  }
+
+  function copyText(text) {
+    const done = () => toast("Reply copied");
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, () => fallback());
+    } else fallback();
+    function fallback() {
+      const area = el("textarea", {});
+      area.value = text;
+      document.body.append(area);
+      area.select();
+      try { document.execCommand("copy"); done(); } finally { area.remove(); }
+    }
+  }
+
+  function exportLog() {
+    const labels = emails.filter(e => reviews[e.id]).map(e => {
+      const r = reviews[e.id];
+      return {
+        id: e.id, reply_mode: r.reply_mode, route_to: r.route_to, priority: r.priority, verdict: r.verdict,
+        assistant: { reply_mode: e.decision.reply_mode, route_to: e.decision.route_to, priority: e.decision.priority },
+        final_reply: r.final_reply, note: r.note || null, reviewed_at: r.reviewed_at,
+      };
+    });
+    if (!labels.length) { toast("Review at least one email first"); return; }
+    const log = {
+      about: "Review log from output/review.html. Same format as data/hand-labels.json: run `python -m inbox_triage eval review-log.json` to score the assistant against the team's decisions.",
+      source: REPORT.source, inbox_day: REPORT.inbox_day, exported_at: new Date().toISOString(), labels,
+    };
+    const link = el("a", {
+      href: URL.createObjectURL(new Blob([JSON.stringify(log, null, 2) + "\n"], { type: "application/json" })),
+      download: "review-log.json",
+    });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    toast(`Exported ${labels.length} reviewed email${labels.length === 1 ? "" : "s"}`);
+  }
+
+  function render() { renderHeader(); renderList(); renderDetail(); }
+
+  document.getElementById("export").addEventListener("click", exportLog);
+  document.getElementById("reset").addEventListener("click", () => {
+    if (!Object.keys(reviews).length || confirm("Clear your review of every email in this browser?")) {
+      reviews = {};
+      save();
+      render();
+    }
+  });
+  document.getElementById("hide-reviewed").addEventListener("change", ev => { state.hideReviewed = ev.target.checked; render(); });
+  document.getElementById("sort").addEventListener("change", ev => { state.sort = ev.target.value; render(); });
+  document.addEventListener("keydown", ev => {
+    if (ev.target.closest("textarea, input, select") || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (ev.key !== "j" && ev.key !== "k") return;
+    const items = visible();
+    const at = items.findIndex(e => e.id === state.selected);
+    const next = items[Math.min(items.length - 1, Math.max(0, at + (ev.key === "j" ? 1 : -1)))];
+    if (next) select(next.id);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

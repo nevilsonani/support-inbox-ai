@@ -13,7 +13,7 @@ from datetime import date, datetime, time
 
 from .classify import Reading
 from .models import Email, Ticket
-from .phrasing import LANGUAGE_NAMES, describe_ticket, ordinal, quote, visit_window_text
+from .phrasing import LANGUAGE_NAMES, describe_ticket, ordinal, quote, visit_window_text, with_article
 from .tickets import TicketLookup
 
 AUTO, DRAFT, HUMAN, NONE = "auto", "draft", "human", "none"
@@ -80,7 +80,7 @@ def decide(f: Facts) -> Decision:
     # 3. A customer chasing. By their third email, or their second if they're upset, a person takes over.
     if f.contact_number >= 3 or (f.contact_number >= 2 and "frustration" in s):
         about = f.lookup.number or "the same thing"
-        upset = " and the customer is upset" if "frustration" in s else ""
+        upset = ", and the customer is upset" if "frustration" in s else ""
         team = {"refund": "Refunds", "documents": "Warranty"}.get(f.reading.topic, "Scheduling" if f.ticket else "Support")
         return decision(
             HUMAN, team, URGENT, "chaser", f"{ordinal(f.contact_number)} email about {about}{upset}", "repeat_contact", "frustration"
@@ -160,7 +160,7 @@ def auto_reply_blockers(f: Facts) -> list[tuple[str, str]]:
     if "frustration" in f.reading.signals:
         blockers.append(("frustration", f"Customer sounds upset: {quote(f.reading.signals['frustration'])}"))
     if f.personal_data:
-        blockers.append(("personal_data", f"Contains personal data ({', '.join(f.personal_data)}), now hidden"))
+        blockers.append(("personal_data", f"Contains {with_article(f.personal_data)} (now hidden)"))
     return blockers
 
 
@@ -201,7 +201,7 @@ def _noticed(f: Facts) -> dict[str, str]:
     if f.reading.language != "en":
         noticed["language"] = f"Written in {LANGUAGE_NAMES[f.reading.language]}"
     if f.personal_data:
-        noticed["personal_data"] = f"Contained {', '.join(f.personal_data)}, now hidden"
+        noticed["personal_data"] = f"Contained {with_article(f.personal_data)} (now hidden)"
     if f.ticket:
         noticed["ticket"] = describe_ticket(f.ticket)
     return noticed

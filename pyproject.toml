@@ -1,0 +1,6 @@
+# The assistant itself needs nothing but Python 3.10+. This file only configures the tests.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

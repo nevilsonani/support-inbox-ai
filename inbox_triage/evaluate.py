@@ -85,14 +85,21 @@ def format_comparison(comparison: Comparison, labels_name: str) -> str:
     if comparison.verdicts:
         lines.append("")
         lines.append("Reviewer verdicts, by what the assistant proposed:")
-        for mode, counts in sorted(comparison.verdicts.items()):
+        for mode in ("auto", "draft", "human", "none"):
+            counts = comparison.verdicts.get(mode)
+            if not counts:
+                continue
             total = sum(counts.values())
             approved = counts.get("approved", 0)
-            lines.append(
-                f"  {mode:<6} {total:>3} reviewed: {approved} approved as written, {counts.get('edited', 0)} edited, "
-                f"{counts.get('rejected', 0)} rejected ({approved / total:.0%} approved as written)"
-            )
+            if mode in ("auto", "draft"):
+                detail = (
+                    f"{approved} approved as written, {counts.get('edited', 0)} edited, {counts.get('rejected', 0)} rejected "
+                    f"({approved / total:.0%} approved as written)"
+                )
+            else:
+                detail = f"{approved} agreed, {counts.get('rejected', 0)} disagreed"
+            lines.append(f"  {mode:<6} {total:>3} reviewed: {detail}")
     if comparison.unlabelled:
         lines.append("")
-        lines.append(f"No label for: {', '.join(comparison.unlabelled)}")
+        lines.append(f"{len(comparison.unlabelled)} of the emails have no label yet.")
     return "\n".join(lines)

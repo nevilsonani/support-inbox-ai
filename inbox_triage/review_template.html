@@ -1,2 +1,480 @@
 <!DOCTYPE html>
-<script>const REPORT = /*__REPORT__*/null;</script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Support inbox review</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #fff; --ink: #1b2130; --muted: #5b6474; --faint: #8a93a3; --line: #e2e5ea; --soft: #f2f4f7;
+    --accent: #1f5fbf; --accent-ink: #fff;
+    --auto: #146c43; --auto-bg: #e6f4ec;
+    --draft: #1f5fbf; --draft-bg: #e7effb;
+    --human: #b42318; --human-bg: #fdecea;
+    --none: #4b5565; --none-bg: #eceef2;
+    --urgent: #d92d20; --high: #e07a10; --normal: #b4bcc8; --low: #dde1e7;
+    --note-bg: #fff7e0; --note-line: #ecd189;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    display: flex; flex-direction: column; color: var(--ink); background: var(--bg);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .top { display: flex; align-items: center; gap: 16px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .top h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+  .top p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  .top .actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .progress { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .meter { width: 110px; height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+  .meter > span { display: block; height: 100%; background: var(--auto); transition: width .25s ease; }
+
+  .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: var(--soft); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.good { background: var(--auto); border-color: var(--auto); color: #fff; }
+  .btn.bad { color: var(--human); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 99px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
+  .chip b { font-weight: 600; margin-left: 4px; }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .filters label { color: var(--muted); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .filters .spacer { flex: 1; }
+  .filters select { border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; background: var(--panel); }
+
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 390px) 1fr; }
+  .list { margin: 0; padding: 10px; list-style: none; overflow-y: auto; border-right: 1px solid var(--line); }
+  .list li + li { margin-top: 6px; }
+  .item {
+    display: block; width: 100%; text-align: left; cursor: pointer; padding: 10px 12px 10px 14px; border-radius: var(--radius);
+    border: 1px solid transparent; background: transparent; position: relative;
+  }
+  .item::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--normal); }
+  .item.p-urgent::before { background: var(--urgent); }
+  .item.p-high::before { background: var(--high); }
+  .item.p-low::before { background: var(--low); }
+  .item:hover { background: var(--panel); border-color: var(--line); }
+  .item[aria-current="true"] { background: var(--panel); border-color: #c9d3e3; box-shadow: var(--shadow); }
+  .item .row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .item .row .badge { margin-left: auto; }
+  .item .subject { font-weight: 600; margin: 2px 0 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item .why { color: var(--muted); font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item .done { color: var(--auto); font-size: 12px; font-weight: 600; }
+  .list .empty { color: var(--muted); padding: 20px; text-align: center; }
+  .list .help { color: var(--faint); font-size: 12px; padding: 14px 8px 4px; }
+  kbd { font: 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 2px 4px; background: var(--panel); }
+
+  .badge { display: inline-block; border-radius: 99px; padding: 1px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .m-auto { color: var(--auto); background: var(--auto-bg); }
+  .m-draft { color: var(--draft); background: var(--draft-bg); }
+  .m-human { color: var(--human); background: var(--human-bg); }
+  .m-none { color: var(--none); background: var(--none-bg); }
+  .prio { font-size: 12px; font-weight: 600; }
+  .prio.urgent { color: var(--urgent); } .prio.high { color: var(--high); } .prio.normal, .prio.low { color: var(--muted); }
+
+  .detail { overflow-y: auto; padding: 22px 28px 40px; }
+  .detail-inner { max-width: 860px; }
+  .detail h2 { font-size: 20px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .meta a { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-top: 14px; box-shadow: var(--shadow); }
+  .card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin: 0 0 8px; font-weight: 600; }
+  .decision { border-left: 4px solid var(--normal); }
+  .decision.m-auto-card { border-left-color: var(--auto); } .decision.m-draft-card { border-left-color: var(--draft); }
+  .decision.m-human-card { border-left-color: var(--human); } .decision.m-none-card { border-left-color: var(--none); }
+  .decision .line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .decision .meaning { color: var(--muted); font-size: 13px; }
+  .decision .why { font-size: 15px; font-weight: 600; margin: 8px 0 0; }
+  .decision ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+  .email-body { white-space: pre-wrap; margin: 0; font-size: 15px; }
+  .hidden-note { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .ticket { display: flex; gap: 10px; align-items: baseline; }
+  .ticket .tag { font: 600 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--soft); border-radius: 5px; padding: 4px 6px; }
+  .note { background: var(--note-bg); border-color: var(--note-line); }
+  .note p { margin: 0; }
+  textarea { width: 100%; min-height: 120px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; line-height: 1.55; background: #fcfcfd; }
+  textarea:focus { background: #fff; }
+  .gap-warning { color: var(--human); font-size: 13px; margin: 6px 0 0; }
+  details { margin-top: 10px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  details pre { white-space: pre-wrap; font: inherit; background: var(--soft); border-radius: 8px; padding: 10px 12px; margin: 8px 0 0; }
+  .review-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  .review-row .spacer { flex: 1; }
+  .corrections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .corrections label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  .corrections select, .review-note { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; background: var(--panel); }
+  .corrections select.changed { border-color: var(--high); box-shadow: 0 0 0 2px #fde7cc; }
+  .review-note { width: 100%; margin-top: 10px; }
+  .status { font-size: 13px; color: var(--muted); }
+  .status.ok { color: var(--auto); font-weight: 600; } .status.no { color: var(--human); font-weight: 600; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+  .toast.show { opacity: .95; }
+
+  @media (max-width: 900px) {
+    body { display: block; height: auto; }
+    main { display: block; }
+    .list { border-right: 0; border-bottom: 1px solid var(--line); max-height: 45vh; }
+    .detail { padding: 18px 16px 40px; }
+    .corrections { grid-template-columns: 1fr; }
+    .top { flex-wrap: wrap; }
+    .top .actions { margin-left: 0; flex-wrap: wrap; }
+    .meter { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Support inbox review</h1>
+    <p id="subtitle"></p>
+  </div>
+  <div class="actions">
+    <span class="progress" id="progress"></span>
+    <span class="meter" aria-hidden="true"><span id="meter"></span></span>
+    <button class="btn primary" id="export" type="button">Export review log</button>
+    <button class="btn" id="reset" type="button">Clear my review</button>
+  </div>
+</header>
+<nav class="filters" aria-label="Filter and sort">
+  <div class="chips" id="chips"></div>
+  <span class="spacer"></span>
+  <label><input type="checkbox" id="hide-reviewed"> Hide reviewed</label>
+  <label>Order
+    <select id="sort">
+      <option value="priority">Most urgent first</option>
+      <option value="time">As they arrived</option>
+    </select>
+  </label>
+</nav>
+<main>
+  <ol class="list" id="list" aria-label="Emails"></ol>
+  <section class="detail" id="detail" aria-live="polite"></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const REPORT = /*__REPORT__*/null;
+</script>
+<script>
+(function () {
+  "use strict";
+  if (!REPORT) {
+    document.body.textContent = "No data in this page. Run `python -m inbox_triage` to build it.";
+    return;
+  }
+
+  const MODES = ["auto", "draft", "human", "none"];
+  const TEAMS = ["Support", "Scheduling", "Refunds", "Warranty", "Escalations", "Accounts payable", "Archive"];
+  const PRIORITIES = ["urgent", "high", "normal", "low"];
+  const PRIORITY_RANK = { urgent: 0, high: 1, normal: 2, low: 3 };
+  const MODE_RANK = { human: 0, draft: 1, auto: 2, none: 3 };
+  const LABELS = REPORT.mode_labels;
+  const MEANINGS = REPORT.mode_meanings;
+  const GAP = "[ADD:";
+  const STORE_KEY = "inbox-review:v1:" + REPORT.source + ":" + REPORT.inbox_day;
+
+  const emails = REPORT.emails;
+  const byId = Object.fromEntries(emails.map(e => [e.id, e]));
+  const state = { filter: "all", sort: "priority", hideReviewed: false, selected: null };
+  let reviews = load();
+
+  // Every piece of email text goes into the page as text, never as HTML.
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs || {})) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === "class") node.className = value;
+      else if (key === "text") node.textContent = value;
+      else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? "" : value);
+    }
+    for (const child of children.flat()) {
+      if (child === null || child === undefined || child === false) continue;
+      node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  }
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (_) { return {}; }
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(reviews)); } catch (_) { /* private mode: keep it in memory */ }
+  }
+  function toast(message) {
+    const node = document.getElementById("toast");
+    node.textContent = message;
+    node.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => node.classList.remove("show"), 1800);
+  }
+
+  const time = e => e.received.slice(11, 16);
+  const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
+  const PRIORITY_LABELS = Object.fromEntries(PRIORITIES.map(p => [p, cap(p)]));
+  const ordinal = n => ({ 2: "Second", 3: "Third", 4: "Fourth", 5: "Fifth" }[n] || n + "th");
+  const badge = mode => el("span", { class: "badge m-" + mode, text: LABELS[mode], title: MEANINGS[mode] });
+
+  function visible() {
+    let list = emails.filter(e => state.filter === "all" || e.decision.reply_mode === state.filter);
+    if (state.hideReviewed) list = list.filter(e => !reviews[e.id] || e.id === state.selected);
+    if (state.sort === "priority") {
+      list = [...list].sort((a, b) =>
+        PRIORITY_RANK[a.decision.priority] - PRIORITY_RANK[b.decision.priority] ||
+        MODE_RANK[a.decision.reply_mode] - MODE_RANK[b.decision.reply_mode] ||
+        a.received.localeCompare(b.received));
+    }
+    return list;
+  }
+
+  function renderHeader() {
+    document.getElementById("subtitle").textContent =
+      `${REPORT.inbox_day} · ${emails.length} emails · ticket export from ${REPORT.tickets_exported_at.slice(11, 16)} · personal data hidden`;
+    const done = emails.filter(e => reviews[e.id]).length;
+    document.getElementById("progress").textContent = `Reviewed ${done} of ${emails.length}`;
+    document.getElementById("meter").style.width = (100 * done / emails.length) + "%";
+
+    const chips = document.getElementById("chips");
+    chips.replaceChildren(...["all", ...MODES].map(mode => {
+      const count = mode === "all" ? emails.length : REPORT.counts[mode];
+      return el("button", {
+        class: "chip", type: "button", "aria-pressed": String(state.filter === mode),
+        title: mode === "all" ? "Every email" : MEANINGS[mode],
+        onclick: () => { state.filter = mode; render(); },
+      }, mode === "all" ? "All" : LABELS[mode], el("b", { text: count }));
+    }));
+  }
+
+  function renderList() {
+    const list = document.getElementById("list");
+    const items = visible();
+    if (!items.some(e => e.id === state.selected)) state.selected = items.length ? items[0].id : null;
+    list.replaceChildren(
+      ...items.map(e => el("li", {},
+        el("button", {
+          class: "item p-" + e.decision.priority, type: "button", "data-id": e.id,
+          "aria-current": String(e.id === state.selected),
+          onclick: () => select(e.id),
+        },
+          el("span", { class: "row" },
+            el("span", { text: `${e.id} · ${time(e)}` }),
+            e.decision.priority === "urgent" || e.decision.priority === "high"
+              ? el("span", { class: "prio " + e.decision.priority, text: cap(e.decision.priority) }) : null,
+            reviews[e.id] ? el("span", { class: "done", text: "✓ " + reviews[e.id].verdict }) : null,
+            badge(e.decision.reply_mode)),
+          el("div", { class: "subject", text: e.subject }),
+          el("div", { class: "why", text: e.why })))),
+      items.length ? el("li", { class: "help" }, "Move with ", el("kbd", { text: "j" }), " and ", el("kbd", { text: "k" }),
+        ". Your review is saved in this browser; export it to share.")
+        : el("li", { class: "empty", text: "Nothing here." }));
+  }
+
+  function select(id) {
+    state.selected = id;
+    render();
+    const button = document.querySelector(`.item[data-id="${id}"]`);
+    if (button) button.scrollIntoView({ block: "nearest" });
+    document.getElementById("detail").scrollTop = 0;
+  }
+
+  function ticketLine(e) {
+    const t = e.ticket;
+    if (t.lookup === "found") return t.summary;
+    if (t.lookup === "not_found") return `${t.number} isn't in the ticket export.`;
+    if (t.lookup === "incomplete") return `“${t.written}” is an incomplete ticket number.`;
+    if (t.lookup === "ambiguous") return `Mentions more than one ticket: ${t.written}.`;
+    if (e.orders.length) return `Order ${e.orders.join(", ")}. No refund or order data was shared.`;
+    return "No ticket number in this email.";
+  }
+
+  function renderDetail() {
+    const detail = document.getElementById("detail");
+    const e = byId[state.selected];
+    if (!e) { detail.replaceChildren(el("p", { class: "meta", text: "Pick an email on the left." })); return; }
+    const d = e.decision;
+
+    const meta = el("div", { class: "meta" },
+      el("span", { text: `${e.id} · ${REPORT.inbox_day.split(" ").slice(0, 3).join(" ")}, ${time(e)}` }),
+      e.contact_number > 1
+        ? el("span", {}, `${ordinal(e.contact_number)} email about ${e.ticket.number || "this"}`,
+            e.earlier_emails.length ? " · earlier: " : "",
+            ...e.earlier_emails.flatMap((id, i) => [i ? ", " : "", el("a", { onclick: () => select(id), text: id })]))
+        : null,
+      e.language !== "en" ? el("span", { text: `Written in ${e.language === "hinglish" ? "Hinglish" : "Hindi"}` }) : null);
+
+    const decisionCard = el("div", { class: `card decision m-${d.reply_mode}-card` },
+      el("div", { class: "line" }, badge(d.reply_mode),
+        el("span", { text: d.route_to }), el("span", { class: "prio " + d.priority, text: cap(d.priority) + " priority" }),
+        el("span", { class: "meaning", text: "· " + MEANINGS[d.reply_mode] })),
+      el("p", { class: "why", text: e.why }),
+      e.also_noticed.length ? el("ul", {}, e.also_noticed.map(text => el("li", { text }))) : null);
+
+    const emailCard = el("div", { class: "card" }, el("h3", { text: "The customer's email" }),
+      el("p", { class: "email-body", text: e.body }),
+      e.personal_data_hidden.length
+        ? el("p", { class: "hidden-note", text: "Hidden before processing: " + e.personal_data_hidden.join(", ") + "." }) : null);
+
+    const ticketCard = el("div", { class: "card" }, el("h3", { text: "What the ticket export says" }),
+      el("div", { class: "ticket" }, e.ticket.number || e.ticket.written ? el("span", { class: "tag", text: e.ticket.number || e.ticket.written }) : null,
+        el("span", { text: ticketLine(e) })));
+
+    const noteCard = e.team_note
+      ? el("div", { class: "card note" }, el("h3", { text: "Note for the team" }), el("p", { text: e.team_note })) : null;
+
+    detail.replaceChildren(el("div", { class: "detail-inner" },
+      el("h2", { text: e.subject || "(no subject)" }), meta, decisionCard, emailCard, ticketCard, noteCard, reviewCard(e)));
+  }
+
+  function reviewCard(e) {
+    const d = e.decision;
+    const saved = reviews[e.id] || {};
+    const reply = e.reply;
+    const textarea = reply ? el("textarea", { "aria-label": "Reply to the customer", spellcheck: "true" }) : null;
+    if (textarea) textarea.value = saved.final_reply ?? reply.text;
+
+    const pick = (values, current, labels) => {
+      const node = el("select", {}, values.map(v => el("option", { value: v, text: labels ? labels[v] : v })));
+      node.value = current;
+      return node;
+    };
+    const modeSelect = pick(MODES, saved.reply_mode || d.reply_mode, LABELS);
+    const teamSelect = pick(TEAMS, saved.route_to || d.route_to);
+    const prioritySelect = pick(PRIORITIES, saved.priority || d.priority, PRIORITY_LABELS);
+    const note = el("input", { class: "review-note", type: "text", placeholder: "Optional note, e.g. why you changed something" });
+    note.value = saved.note || "";
+    const markChanged = () => {
+      modeSelect.classList.toggle("changed", modeSelect.value !== d.reply_mode);
+      teamSelect.classList.toggle("changed", teamSelect.value !== d.route_to);
+      prioritySelect.classList.toggle("changed", prioritySelect.value !== d.priority);
+    };
+    [modeSelect, teamSelect, prioritySelect].forEach(s => s.addEventListener("change", markChanged));
+    markChanged();
+
+    const gapWarning = el("p", { class: "gap-warning", text: "Fill in the [ADD: …] part before approving." });
+    const approve = el("button", { class: "btn good", type: "button", text: reply ? "Approve reply" : "Agree" });
+    const reject = el("button", { class: "btn bad", type: "button", text: reply ? "Reject reply" : "Disagree" });
+    const syncGap = () => {
+      const hasGap = !!textarea && textarea.value.includes(GAP);
+      approve.disabled = hasGap;
+      gapWarning.hidden = !hasGap;
+    };
+    const fit = () => { textarea.style.height = "auto"; textarea.style.height = (textarea.scrollHeight + 2) + "px"; };
+    if (textarea) {
+      textarea.addEventListener("input", () => { syncGap(); fit(); });
+      requestAnimationFrame(fit);  // once it's on the page and has a size
+    }
+    syncGap();
+
+    const record = verdict => {
+      let finalVerdict = verdict;
+      if (verdict === "approved" && textarea && textarea.value !== reply.text) finalVerdict = "edited";
+      reviews[e.id] = {
+        verdict: finalVerdict, reply_mode: modeSelect.value, route_to: teamSelect.value, priority: prioritySelect.value,
+        final_reply: textarea ? textarea.value : null, note: note.value.trim(), reviewed_at: new Date().toISOString(),
+      };
+      save();
+      toast(`${e.id}: ${finalVerdict}`);
+      const next = visible().find(x => !reviews[x.id] && x.id !== e.id);
+      next ? select(next.id) : render();
+    };
+    approve.addEventListener("click", () => record("approved"));
+    reject.addEventListener("click", () => record("rejected"));
+
+    const copy = textarea ? el("button", { class: "btn", type: "button", text: "Copy reply", onclick: () => copyText(textarea.value) }) : null;
+    const status = saved.verdict
+      ? el("span", { class: "status " + (saved.verdict === "rejected" ? "no" : "ok"), text: `You ${saved.verdict === "rejected" ? (reply ? "rejected" : "disagreed") : saved.verdict === "edited" ? "edited and approved" : (reply ? "approved" : "agreed")} this.` })
+      : el("span", { class: "status", text: "Not reviewed yet." });
+
+    const title = !reply ? "Your review"
+      : d.reply_mode === "auto" ? "Reply (goes out automatically once this kind of reply is trusted)"
+      : "Draft reply (a person checks it before it goes)";
+
+    return el("div", { class: "card" }, el("h3", { text: title }),
+      textarea,
+      reply ? gapWarning : null,
+      reply && reply.english
+        ? el("details", {}, el("summary", { text: "Show the same reply in English" }), el("pre", { text: reply.english })) : null,
+      !reply ? el("p", { class: "meta", text: d.reply_mode === "human"
+        ? "The assistant doesn't write to the customer about this. Does the decision look right?"
+        : "No reply goes out. Does the decision look right?" }) : null,
+      el("div", { class: "review-row" }, approve, reject, copy, el("span", { class: "spacer" }), status),
+      el("div", { class: "corrections" },
+        el("label", {}, "Should be", modeSelect), el("label", {}, "Team", teamSelect), el("label", {}, "Priority", prioritySelect)),
+      note);
+  }
+
+  function copyText(text) {
+    const done = () => toast("Reply copied");
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, () => fallback());
+    } else fallback();
+    function fallback() {
+      const area = el("textarea", {});
+      area.value = text;
+      document.body.append(area);
+      area.select();
+      try { document.execCommand("copy"); done(); } finally { area.remove(); }
+    }
+  }
+
+  function exportLog() {
+    const labels = emails.filter(e => reviews[e.id]).map(e => {
+      const r = reviews[e.id];
+      return {
+        id: e.id, reply_mode: r.reply_mode, route_to: r.route_to, priority: r.priority, verdict: r.verdict,
+        assistant: { reply_mode: e.decision.reply_mode, route_to: e.decision.route_to, priority: e.decision.priority },
+        final_reply: r.final_reply, note: r.note || null, reviewed_at: r.reviewed_at,
+      };
+    });
+    if (!labels.length) { toast("Review at least one email first"); return; }
+    const log = {
+      about: "Review log from output/review.html. Same format as data/hand-labels.json: run `python -m inbox_triage eval review-log.json` to score the assistant against the team's decisions.",
+      source: REPORT.source, inbox_day: REPORT.inbox_day, exported_at: new Date().toISOString(), labels,
+    };
+    const link = el("a", {
+      href: URL.createObjectURL(new Blob([JSON.stringify(log, null, 2) + "\n"], { type: "application/json" })),
+      download: "review-log.json",
+    });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    toast(`Exported ${labels.length} reviewed email${labels.length === 1 ? "" : "s"}`);
+  }
+
+  function render() { renderHeader(); renderList(); renderDetail(); }
+
+  document.getElementById("export").addEventListener("click", exportLog);
+  document.getElementById("reset").addEventListener("click", () => {
+    if (!Object.keys(reviews).length || confirm("Clear your review of every email in this browser?")) {
+      reviews = {};
+      save();
+      render();
+    }
+  });
+  document.getElementById("hide-reviewed").addEventListener("change", ev => { state.hideReviewed = ev.target.checked; render(); });
+  document.getElementById("sort").addEventListener("change", ev => { state.sort = ev.target.value; render(); });
+  document.addEventListener("keydown", ev => {
+    if (ev.target.closest("textarea, input, select") || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (ev.key !== "j" && ev.key !== "k") return;
+    const items = visible();
+    const at = items.findIndex(e => e.id === state.selected);
+    const next = items[Math.min(items.length - 1, Math.max(0, at + (ev.key === "j" ? 1 : -1)))];
+    if (next) select(next.id);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

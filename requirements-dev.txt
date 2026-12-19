@@ -1,0 +1,2 @@
+# Only needed to run the tests. The assistant itself uses the Python standard library alone.
+pytest>=8

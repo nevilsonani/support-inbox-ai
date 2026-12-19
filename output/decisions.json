@@ -89,7 +89,7 @@
       "earlier_emails": [],
       "signals": {
         "refund": [
-          "Refund"
+          "refund"
         ]
       },
       "decision": {
@@ -106,7 +106,7 @@
         "english": null,
         "has_gaps": false
       },
-      "team_note": "Refund question for KH-77821. We weren't given any refund or order data, so the assistant can only acknowledge it. Check the order in the refunds system and reply with where the refund is."
+      "team_note": "Refund question for order KH-77821. We weren't given any refund or order data, so the assistant can only acknowledge it. Check the order in the refunds system and reply with where the refund is."
     },
     {
       "id": "m03",
@@ -160,7 +160,7 @@
       "also_noticed": [
         "Same fault again: “leaking AGAIN”, “third visit”, “same pipe”",
         "Customer sounds upset: “AGAIN”",
-        "Contained phone number, now hidden",
+        "Contained a phone number (now hidden)",
         "SR-39877 (front-load washer) is marked closed; last visit Friday 4 December"
       ],
       "reply": null,
@@ -239,7 +239,7 @@
       "earlier_emails": [],
       "signals": {
         "visit_question": [
-          "Status"
+          "status"
         ]
       },
       "decision": {
@@ -324,7 +324,7 @@
           "technician"
         ],
         "follow_up": [
-          "Following up",
+          "following up",
           "earlier mail"
         ]
       },
@@ -373,9 +373,9 @@
       "earlier_emails": [],
       "signals": {
         "documents": [
-          "Warranty claim",
+          "warranty claim",
           "documents",
-          "Attaching"
+          "attaching"
         ],
         "visit_question": [
           "technician"
@@ -389,7 +389,7 @@
       },
       "why": "Sent documents for SR-40141",
       "also_noticed": [
-        "Contained Aadhaar number, now hidden"
+        "Contained an Aadhaar number (now hidden)"
       ],
       "reply": {
         "language": "en",
@@ -424,7 +424,7 @@
       "earlier_emails": [],
       "signals": {
         "visit_question": [
-          "When",
+          "when",
           "confirm",
           "date"
         ]
@@ -470,7 +470,7 @@
       "earlier_emails": [],
       "signals": {
         "visit_question": [
-          "Status"
+          "status"
         ]
       },
       "decision": {
@@ -509,8 +509,8 @@
       "earlier_emails": [],
       "signals": {
         "safety": [
-          "Burning",
-          "Is it safe"
+          "burning",
+          "is it safe"
         ],
         "visit_question": [
           "technician"
@@ -522,10 +522,10 @@
         "priority": "urgent",
         "kind": "safety"
       },
-      "why": "Possible safety hazard: “Burning”, “Is it safe”",
+      "why": "Possible safety hazard: “burning”, “is it safe”",
       "also_noticed": [],
       "reply": null,
-      "team_note": "Possible safety hazard: the customer mentions “Burning”, “Is it safe”. Reply personally today. Don't say the product is safe to use: ask them to keep it unplugged and not to use it until it's been inspected, and book an inspection. Log it as a product-safety incident. Model mentioned: KMW-25."
+      "team_note": "Possible safety hazard: the customer mentions “burning”, “is it safe”. Reply personally today. Don't say the product is safe to use: ask them to keep it unplugged and not to use it until it's been inspected, and book an inspection. Log it as a product-safety incident. Model mentioned: KMW-25."
     },
     {
       "id": "m12",
@@ -598,7 +598,7 @@
       "earlier_emails": [],
       "signals": {
         "cancel": [
-          "Cancel"
+          "cancel"
         ]
       },
       "decision": {
@@ -637,7 +637,7 @@
       "earlier_emails": [],
       "signals": {
         "visit_question": [
-          "Status",
+          "status",
           "update"
         ]
       },
@@ -655,7 +655,7 @@
         "english": null,
         "has_gaps": false
       },
-      "team_note": "“SR-4011” is missing a digit. Don't guess: 3 real tickets are one digit away from it (SR-40112, SR-40118, SR-40141), so a guess could send this customer someone else's appointment. Ask for the full number, or look the customer up by their email address."
+      "team_note": "“SR-4011” is missing a digit, and a guess could send this customer someone else's appointment. Real tickets one digit away from it: SR-40112, SR-40118, SR-40141. Ask for the full number, or look the customer up by their email address."
     },
     {
       "id": "m15",
@@ -692,7 +692,7 @@
           "technician"
         ],
         "follow_up": [
-          "Third mail"
+          "third mail"
         ]
       },
       "decision": {
@@ -701,7 +701,7 @@
         "priority": "urgent",
         "kind": "chaser"
       },
-      "why": "Third email about SR-40112 and the customer is upset",
+      "why": "Third email about SR-40112, and the customer is upset",
       "also_noticed": [
         "SR-40112 (split AC) is scheduled for Friday 11 December, 10 am–1 pm"
       ],
@@ -728,7 +728,7 @@
       "earlier_emails": [],
       "signals": {
         "sales": [
-          "Partnership",
+          "partnership",
           "we run",
           "used by 200+ brands"
         ]
@@ -739,10 +739,10 @@
         "priority": "low",
         "kind": "sales"
       },
-      "why": "Sales pitch: “Partnership”, “we run”, “used by 200+ brands”",
+      "why": "Sales pitch: “partnership”, “we run”, “used by 200+ brands”",
       "also_noticed": [],
       "reply": null,
-      "team_note": "Sales pitch (“Partnership”, “we run”, “used by 200+ brands”). Archive it; no reply needed."
+      "team_note": "Sales pitch (“partnership”, “we run”, “used by 200+ brands”). Archive it; no reply needed."
     },
     {
       "id": "m17",
@@ -769,7 +769,7 @@
       "earlier_emails": [],
       "signals": {
         "visit_question": [
-          "Technician",
+          "technician",
           "visit",
           "confirmed"
         ]
@@ -812,12 +812,12 @@
       "earlier_emails": [],
       "signals": {
         "refund": [
-          "Refund",
+          "refund",
           "money back"
         ],
         "visit_question": [
           "status",
-          "When"
+          "when"
         ]
       },
       "decision": {
@@ -834,7 +834,7 @@
         "english": null,
         "has_gaps": false
       },
-      "team_note": "Refund question for KH-77960. We weren't given any refund or order data, so the assistant can only acknowledge it. Check the order in the refunds system and reply with where the refund is."
+      "team_note": "Refund question for order KH-77960. We weren't given any refund or order data, so the assistant can only acknowledge it. Check the order in the refunds system and reply with where the refund is."
     },
     {
       "id": "m19",
@@ -861,7 +861,7 @@
       "earlier_emails": [],
       "signals": {
         "visit_question": [
-          "Status",
+          "status",
           "update"
         ]
       },
@@ -995,7 +995,7 @@
       ],
       "signals": {
         "visit_question": [
-          "Status",
+          "status",
           "tomorrow"
         ],
         "follow_up": [

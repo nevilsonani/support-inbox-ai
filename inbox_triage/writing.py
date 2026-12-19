@@ -12,8 +12,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .phrasing import (
-    LANGUAGE_NAMES, WEEKDAYS, MONTHS, capitalise, day_and_date, describe_ticket, ordinal,
-    product_name, quote, relative_day, visit_window_text, window,
+    LANGUAGE_NAMES, MONTHS, WEEKDAYS, capitalise, day_and_date, describe_ticket, ordinal,
+    product_name, quote, relative_day, visit_window_text, window, with_article,
 )
 from .policy import AUTO, DRAFT, Decision, Facts, visit_timing
 from .tickets import one_digit_away
@@ -356,7 +356,7 @@ def team_note(decision: Decision, f: Facts) -> str | None:
             note.append(f"{capitalise(describe_ticket(t))}.")
         note.append("Attachments weren't included in the export, so check them in the original email.")
     elif kind == "refund":
-        orders = ", ".join(f.orders) or "an order with no number given"
+        orders = f"order {', '.join(f.orders)}" if f.orders else "an order with no number given"
         note.append(
             f"Refund question for {orders}. We weren't given any refund or order data, so the assistant can only "
             "acknowledge it. Check the order in the refunds system and reply with where the refund is."
@@ -379,16 +379,10 @@ def team_note(decision: Decision, f: Facts) -> str | None:
         note.append("If these questions are common, give us the booking steps once and this becomes a ready-made reply.")
     elif kind == "incomplete_ticket":
         close = one_digit_away(f.lookup.written, list(f.all_ticket_numbers))
-        risk = (
-            f"{len(close)} real tickets are one digit away from it ({', '.join(close)}), so a guess could send this "
-            "customer someone else's appointment."
-            if close
-            else "a guess could send this customer someone else's appointment."
-        )
-        note.append(
-            f"“{f.lookup.written}” is missing a digit. Don't guess: {risk} "
-            "Ask for the full number, or look the customer up by their email address."
-        )
+        note.append(f"“{f.lookup.written}” is missing a digit, and a guess could send this customer someone else's appointment.")
+        if close:
+            note.append(f"Real tickets one digit away from it: {', '.join(close)}.")
+        note.append("Ask for the full number, or look the customer up by their email address.")
     elif kind == "ticket_not_found":
         exported = f.tickets_exported_at
         note.append(
@@ -458,14 +452,7 @@ def _personal_data_note(f: Facts) -> list[str]:
     sensitive = [kind for kind in f.personal_data if kind != "phone number"]
     if sensitive:
         notes.append(
-            f"The email contained {_with_article(sensitive)} (hidden here). Don't copy it into other systems "
+            f"The email contained {with_article(sensitive)} (hidden here). Don't copy it into other systems "
             "or send it to outside tools."
         )
     return notes
-
-
-def _with_article(kinds: list[str]) -> str:
-    def one(kind: str) -> str:
-        return f"{'an' if kind[0].lower() in 'aeiou' else 'a'} {kind}"
-
-    return " and ".join(one(kind) for kind in kinds)

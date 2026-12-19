@@ -90,5 +90,10 @@ def ordinal(n: int) -> str:
     return _ORDINALS.get(n, f"{n}th")
 
 
+def with_article(kinds: Iterable[str]) -> str:
+    """('Aadhaar number', 'phone number') -> 'an Aadhaar number and a phone number'"""
+    return " and ".join(f"{'an' if kind[0].lower() in 'aeiou' else 'a'} {kind}" for kind in kinds)
+
+
 def capitalise(text: str) -> str:
     return text[:1].upper() + text[1:]

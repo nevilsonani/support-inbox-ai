@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local virtual environments
+.venv/
+venv/
+
+# Secrets: API keys never go in the repo
+.env
+.env.*
+!.env.example
+
+# Review logs exported from output/review.html (they hold reviewers' notes)
+review-log*.json
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

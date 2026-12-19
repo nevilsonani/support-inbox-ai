@@ -31,7 +31,7 @@ LEGAL = _any_of(
 )
 MISCONDUCT = _any_of(
     r"\brude\b", r"\bmisbehav\w*", r"\babusiv\w*", r"\bharass\w*", r"\bdrunk\b",
-    r"\b(?:asked|demanded) (?:me )?for (?:money|cash|(?:₹|rs\.? ?)\s?\d[\d,]*)",
+    r"\b(?:asked|demanded) (?:me )?(?:for )?(?:money|cash|(?:₹|rs\.? ?)\s?\d[\d,]*)",
     r"\b(?:extra|additional) (?:money|cash|payment|charges?)\b", r"\bextra in cash\b",
     r"\bbribe\w*", r"\bcheat\w*", r"\bfraud\w*", r"\bscam\w*",
 )
@@ -121,6 +121,8 @@ def _evidence(pattern: re.Pattern[str], text: str, limit: int = 3) -> tuple[str,
     found: dict[str, str] = {}
     for match in pattern.finditer(text):
         words = match.group(0).strip()
+        if len(words) > 1 and words[0].isupper() and words[1].islower():
+            words = words[0].lower() + words[1:]  # "Burning" opening a sentence reads as "burning" in a quote
         found.setdefault(words.lower(), words)
     return tuple(found.values())[:limit]
 
